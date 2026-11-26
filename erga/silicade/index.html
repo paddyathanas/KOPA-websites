@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SILICADE ΙΚΕ</title>
+<meta name="description" content="SILICADE ΙΚΕ — Εκμίσθωση και διαχείριση ιδιόκτητων ή μισθωμένων ακινήτων. Πηνειού 7, 152 35 Βριλήσσια. ΑΦΜ 800783495, Αρ. ΓΕΜΗ 140797101000.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, formal, trustworthy — a property company, not a startup.
+   IDEA: an architect's drawing sheet; the registry details live in its title block.
+   PICTURE: layered panorama of modern Vrilissia homes under Penteli, pines in front.
+   COLOUR and TYPE: pine green field, marble white, one warm sun accent; Commissioner (Greek-designed, full Greek).
+   LAYOUT: header, green hero with panorama, services list, process, area, title-block details, contact, footer. */
+:root{color-scheme:light;
+  /* only the three logo colours, and mixes of them */
+  --g:#1d3a32;--w:#f3f1ec;--o:#e3804f;
+  --bg:color-mix(in srgb,var(--g) 7%,var(--w));--ink:var(--g);
+  --mute:color-mix(in srgb,var(--g) 78%,var(--w));
+  --pine:var(--g);--marble:var(--w);
+  --line:color-mix(in srgb,var(--g) 18%,var(--w));
+  --icon:var(--g);--sun:var(--o);--on:var(--w)}
+*{box-sizing:border-box;min-width:0}
+button,input,select,textarea,address,small,b,strong,svg text{font-family:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Commissioner,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+h1,h2,h3{font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.2vw,56px);letter-spacing:-.015em}
+h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.01em}
+h3{font-size:20px;line-height:1.25}
+p{margin:0}
+.lead{font-size:clamp(17px,1.6vw,19px);max-width:60ch}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:var(--pine);color:var(--on);border-bottom:1px solid rgba(243,241,236,.1)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:.06em}
+.logo svg{width:30px;height:30px}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}
+nav a{text-decoration:none;opacity:.82;padding:10px 0}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:760px){nav{display:none}}
+
+/* hero */
+.hero{background:var(--pine);color:var(--on);padding:clamp(40px,6vw,84px) max(5vw,16px) 0}
+.hero .wrap{display:grid;gap:28px}
+.hero-side{display:grid;gap:24px}
+/* wide screens: same stacked layout, tighter spacing so the houses start in the first screen */
+@media(min-width:1000px){
+  .hero{padding-top:clamp(32px,3.2vw,52px)}
+  .hero .wrap{gap:20px}
+  .hero-side{gap:20px}
+  .hero h1{font-size:clamp(40px,3.6vw,54px)}
+  .hero .wrap{position:relative;z-index:1}
+  .hero .lead{max-width:68ch}
+  .hero .scene{margin-top:-60px}
+}
+.hero p.lead{color:rgba(243,241,236,.82)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:15.5px;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn.solid{background:var(--o);color:var(--g)}
+.btn.ghost{border-color:rgba(243,241,236,.4);color:var(--on);background:transparent}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.scene{display:block;width:100%;max-width:1240px;margin-inline:auto;height:clamp(200px,32vw,410px);margin-top:clamp(12px,3vw,32px)}
+
+/* services */
+.svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,6vw,96px);align-items:start}
+.svc ul{list-style:none;margin:0;padding:0}
+.svc li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;padding:26px 0;border-top:1px solid var(--line)}
+.svc li:last-child{border-bottom:1px solid var(--line)}
+.svc li svg{width:40px;height:40px;color:var(--icon);stroke-width:2.6}
+.svc li p{color:var(--mute);margin-top:6px}
+.intro p{color:var(--mute);margin-top:18px}
+@media(max-width:860px){.svc{grid-template-columns:minmax(0,1fr)}}
+
+/* process */
+.deep{--ink:var(--w);--mute:color-mix(in srgb,var(--w) 72%,var(--g));--line:color-mix(in srgb,var(--w) 22%,var(--g));--icon:var(--o);background:color-mix(in srgb,var(--g) 88%,var(--w));color:var(--ink)}
+/* green text on the white sections: full-strength green, heavier weight */
+.light{--mute:var(--g);--line:color-mix(in srgb,var(--g) 30%,var(--w));color:var(--g);font-weight:500}
+.light h2,.light h3,.light b,.light address{font-weight:700}
+.light .facts span:last-child{font-weight:600}
+#giati{background:oklch(.935 .022 168)} /* faint tint of the logo green */
+#giati .svc li svg{color:var(--o)}
+.alt{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:44px;counter-reset:s}
+.step{padding:0 24px 0 0;position:relative}
+.step::before{content:"";display:block;height:2px;background:var(--line);margin-bottom:22px}
+.step:first-child::before{background:linear-gradient(90deg,var(--sun) 40px,var(--line) 40px)}
+.step h3{margin-bottom:8px}
+.step p{color:var(--mute);font-size:15.5px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* area */
+.side{display:grid;gap:24px;align-content:start}
+.facts{display:grid;gap:0;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.facts span:first-child{color:var(--mute)}
+.facts span:last-child{font-weight:500;text-align:right}
+
+/* title block */
+.legal{background:var(--pine);color:var(--on)}
+.legal p.lead{color:rgba(243,241,236,.78);margin-top:16px}
+.sheet{margin-top:40px;border:1.5px solid rgba(243,241,236,.55);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cell{padding:18px 20px;border-right:1px solid rgba(243,241,236,.25);border-bottom:1px solid rgba(243,241,236,.25)}
+.cell:nth-child(2n){border-right:0}
+.cell.full{grid-column:1/-1;border-right:0}
+.cell small{display:block;font-size:13px;color:rgba(243,241,236,.66);margin-bottom:4px}
+.cell b{font-weight:500;font-size:18px;overflow-wrap:anywhere}
+.cell b.num{font-variant-numeric:tabular-nums;letter-spacing:.03em;white-space:nowrap}
+.cell:last-child{border-bottom:0}
+.sheet-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.sheet-foot .note{font-size:14px;color:rgba(243,241,236,.7)}
+@media(max-width:600px){.sheet{grid-template-columns:minmax(0,1fr)}.cell{border-right:0}}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px)}
+.contact address{font-style:normal;font-size:clamp(22px,2.4vw,28px);line-height:1.3;margin-top:20px}
+.contact .hours{color:var(--mute);margin-top:14px}
+.map{position:relative;border-radius:14px;overflow:hidden;background:var(--marble);min-height:280px;text-decoration:none;display:block}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map span{position:absolute;left:18px;bottom:16px;background:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;font-size:15px;box-shadow:0 4px 18px color-mix(in srgb,var(--g) 18%,transparent)}
+@media(max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
+
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+
+/* splash: pure CSS, hides itself even if scripts fail */
+.splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--pine);color:var(--on);animation:splashOut .45s ease 1.45s forwards}
+.splash .mk{display:grid;justify-items:center;gap:18px}
+.splash svg{width:clamp(72px,12vw,104px);height:auto}
+.splash svg path{stroke-dasharray:120;stroke-dashoffset:120;animation:draw .8s ease forwards}
+.splash svg path+path{animation-delay:.35s}
+.splash b{font-size:clamp(28px,5vw,44px);font-weight:700;letter-spacing:.14em;opacity:0;animation:rise .6s ease .55s forwards}
+.splash small{font-size:15px;color:rgba(243,241,236,.7);opacity:0;animation:rise .6s ease .8s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes splashOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+@media(prefers-reduced-motion:reduce){.splash svg path{stroke-dashoffset:0;animation:none}.splash b,.splash small{opacity:1;animation:none}.splash{animation-delay:.9s}}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="splash" aria-hidden="true">
+  <div class="mk">
+    <svg viewBox="0 0 32 32"><path d="M4 28V14L16 5l12 9v14z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 28v-8h8v8" fill="none" stroke="var(--o)" stroke-width="1.6"/></svg>
+    <b>SILICADE</b>
+    <small>Εκμίσθωση και διαχείριση ακινήτων</small>
+  </div>
+</div>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="SILICADE — αρχή σελίδας">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V14L16 5l12 9v14z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 28v-8h8v8" fill="none" stroke="var(--o)" stroke-width="2"/></svg>
+      SILICADE
+    </a>
+    <nav aria-label="Κύρια πλοήγηση">
+      <a href="#ypiresies">Υπηρεσίες</a>
+      <a href="#giati">Γιατί εμάς</a>
+      <a href="#tropos">Πώς δουλεύουμε</a>
+      <a href="#stoixeia">Εταιρικά στοιχεία</a>
+      <a href="#epikoinonia">Επικοινωνία</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>Εκμίσθωση και διαχείριση ιδιόκτητων<br>ή μισθωμένων ακινήτων</h1>
+    <div class="hero-side">
+    <p class="lead">Η SILICADE ΙΚΕ, με έδρα τα Βριλήσσια, εκμισθώνει και διαχειρίζεται κατοικίες και επαγγελματικούς χώρους, με διαφάνεια, συνέπεια και πλήρη τήρηση του νομικού και φορολογικού πλαισίου.</p>
+    <div class="cta">
+      <a class="btn solid" href="#epikoinonia">Επικοινωνία</a>
+      <a class="btn ghost" href="#stoixeia">Εταιρικά στοιχεία</a>
+    </div>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 30 1200 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Σύγχρονες κατοικίες κάτω από την Πεντέλη">
+    <defs>
+      <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f1ec"/><stop offset=".25" stop-color="#e3804f" stop-opacity=".75"/><stop offset="1" stop-color="#e3804f"/></linearGradient>
+      <g id="pine"><path d="M0 0c-14 18-30 30-34 46 10-3 20-3 26 0-16 14-34 26-38 44 14-4 30-4 46 0h0c16-4 32-4 46 0-4-18-22-30-38-44 6-3 16-3 26 0C42 30 14 18 0 0z" fill="#1d3a32"/><path d="M0 0C14 18 42 30 34 46c-10-3-20-3-26 0 16 14 34 26 38 44-16-4-32-4-46 0z" fill="#f3f1ec" opacity=".08"/><rect x="-4" y="88" width="8" height="26" fill="#1d3a32"/></g>
+      <g id="window"><rect width="34" height="44" fill="url(#glass)"/></g>
+      <g id="side"><rect width="1" height="1" fill="#f3f1ec"/><rect width="1" height="1" fill="#1d3a32" opacity=".22"/></g>
+    </defs>
+    <rect width="1200" height="430" fill="#1d3a32"/>
+    <circle cx="940" cy="120" r="78" fill="#e3804f" opacity=".12"/>
+    <circle cx="940" cy="120" r="46" fill="#e3804f"/>
+    <path d="M0 250 C140 200 250 170 380 178 S620 120 760 140 1000 190 1200 170 V430 H0z" fill="#f3f1ec" opacity=".07"/>
+    <path d="M0 290 C180 262 330 250 520 262 S860 236 1200 252 V430 H0z" fill="#f3f1ec" opacity=".08"/>
+    <g transform="translate(150 236)">
+      <rect x="-10" y="134" width="300" height="12" fill="#1d3a32" opacity=".6"/>
+      <rect x="0" y="40" width="200" height="96" fill="#f3f1ec"/>
+      <use href="#side" transform="translate(200 40) scale(70 96)"/>
+      <rect x="-12" y="30" width="294" height="12" fill="#f3f1ec"/>
+      <rect x="-12" y="42" width="294" height="5" fill="#1d3a32" opacity=".3"/>
+      <use href="#window" x="24" y="64"/><use href="#window" x="72" y="64"/><use href="#window" x="120" y="64"/>
+      <rect x="218" y="64" width="34" height="72" fill="#1d3a32"/>
+    </g>
+    <g transform="translate(500 150)">
+      <rect x="-14" y="220" width="320" height="12" fill="#1d3a32" opacity=".6"/>
+      <rect x="0" y="22" width="230" height="200" fill="#f3f1ec"/>
+      <use href="#side" transform="translate(230 22) scale(60 200)"/>
+      <rect x="-14" y="12" width="318" height="12" fill="#f3f1ec"/>
+      <rect x="-14" y="24" width="318" height="5" fill="#1d3a32" opacity=".3"/>
+      <rect x="-14" y="86" width="250" height="24" fill="#f3f1ec" opacity=".25" stroke="#f3f1ec" stroke-width="1.5"/>
+      <rect x="-14" y="110" width="250" height="8" fill="#f3f1ec"/>
+      <rect x="-14" y="118" width="250" height="4" fill="#1d3a32" opacity=".3"/>
+      <use href="#window" x="22" y="42"/><use href="#window" x="72" y="42"/><use href="#window" x="122" y="42"/><use href="#window" x="172" y="42"/>
+      <use href="#window" x="22" y="142"/><rect x="72" y="142" width="84" height="80" fill="url(#glass)"/><use href="#window" x="172" y="142"/>
+      <rect x="244" y="150" width="32" height="72" fill="#1d3a32"/>
+    </g>
+    <g transform="translate(870 222)">
+      <rect x="-10" y="148" width="280" height="12" fill="#1d3a32" opacity=".6"/>
+      <rect x="0" y="34" width="180" height="116" fill="#f3f1ec"/>
+      <use href="#side" transform="translate(180 34) scale(70 116)"/>
+      <rect x="-12" y="24" width="274" height="12" fill="#f3f1ec"/>
+      <rect x="-12" y="36" width="274" height="5" fill="#1d3a32" opacity=".3"/>
+      <use href="#window" x="24" y="62"/><use href="#window" x="74" y="62"/><use href="#window" x="124" y="62"/>
+      <rect x="196" y="78" width="36" height="72" fill="#1d3a32"/>
+    </g>
+    <path d="M0 380 C200 368 420 372 600 376 S1000 368 1200 374 V430 H0z" fill="#f3f1ec" opacity=".1"/>
+    <use href="#pine" x="70" y="250"/><use href="#pine" x="440" y="262"/>
+    <use href="#pine" x="820" y="258"/><use href="#pine" x="1150" y="246"/>
+    <g transform="translate(1040 300) scale(.7)"><use href="#pine"/></g>
+    <g transform="translate(360 312) scale(.6)"><use href="#pine"/></g>
+    <rect y="406" width="1200" height="24" fill="#1d3a32"/>
+  </svg>
+</section>
+
+<section class="band deep" id="ypiresies">
+  <div class="wrap svc">
+    <div class="intro reveal">
+      <h2>Τι κάνουμε</h2>
+      <p>Αντικείμενο της εταιρείας είναι η εκμίσθωση και η διαχείριση ιδιόκτητων ή μισθωμένων ακινήτων. Στεκόμαστε δίπλα σε ιδιοκτήτες και ενοικιαστές σε όλη τη διάρκεια της μίσθωσης, από την πρώτη επίσκεψη μέχρι την παράδοση των κλειδιών.</p>
+    </div>
+    <ul class="reveal">
+      <li>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="13" cy="20" r="7"/><path d="M20 20h16M30 20v6M35 20v4"/></svg>
+        <div><h3>Εκμίσθωση ακινήτων</h3><p>Διάθεση προς μίσθωση των ακινήτων της εταιρείας, με καθαρούς όρους, έγγραφη σύμβαση και άμεση ανταπόκριση στα αιτήματα των ενοικιαστών.</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 34V17L20 6l15 11v17z"/><path d="M15 34v-9h10v9"/></svg>
+        <div><h3>Για ιδιοκτήτες</h3><p>Μισθώνουμε το ακίνητό σας και αναλαμβάνουμε την εκμετάλλευση και τη διαχείρισή του. Εσείς εισπράττετε σταθερό μίσθωμα χωρίς να ασχολείστε με την καθημερινότητα.</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="5" width="24" height="30" rx="2"/><path d="M14 13h12M14 19h12M14 25h7"/></svg>
+        <div><h3>Συμβάσεις και διαδικασίες</h3><p>Σύνταξη μισθωτηρίων, δήλωση των μισθώσεων στην ΑΑΔΕ, παρακολούθηση μισθωμάτων, κοινοχρήστων και λογαριασμών, με πλήρη τεκμηρίωση.</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M24 6a8 8 0 0 0-7.6 10.5L6 27l7 7 10.5-10.4A8 8 0 0 0 34 16l-5 5-5-5 5-5a8 8 0 0 0-5-5z"/></svg>
+        <div><h3>Φροντίδα του ακινήτου</h3><p>Τακτικοί έλεγχοι, συντήρηση και συντονισμός τεχνικών εργασιών, ώστε το ακίνητο να διατηρεί την αξία του και ο ενοικιαστής να μένει ικανοποιημένος.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt light" id="giati">
+  <div class="wrap svc">
+    <div class="intro reveal">
+      <h2>Γιατί SILICADE</h2>
+      <p>Η μίσθωση ενός ακινήτου είναι σχέση εμπιστοσύνης που κρατά χρόνια. Γι' αυτό δουλεύουμε με λίγους, ξεκάθαρους κανόνες, ώστε ιδιοκτήτες και ενοικιαστές να ξέρουν πάντα τι να περιμένουν.</p>
+    </div>
+    <ul class="reveal">
+      <li>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="20" cy="14" r="6"/><path d="M8 34c1.5-7 6-10 12-10s10.5 3 12 10"/></svg>
+        <div><h3>Ένας υπεύθυνος για κάθε ακίνητο</h3><p>Ένα σταθερό πρόσωπο επικοινωνίας για ιδιοκτήτη και ενοικιαστή, που γνωρίζει το ακίνητο και την ιστορία του.</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 5l13 5v9c0 8-5.5 13.5-13 16C12.5 32.5 7 27 7 19v-9z"/><path d="M14 20l4 4 8-8"/></svg>
+        <div><h3>Νόμιμα και τακτοποιημένα</h3><p>Έγγραφα μισθωτήρια, εμπρόθεσμη δήλωση των μισθώσεων στην ΑΑΔΕ και σωστή τιμολόγηση, χωρίς εκκρεμότητες για κανέναν.</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="8" width="28" height="26" rx="2"/><path d="M6 15h28M13 5v6M27 5v6M12 22h6M12 28h12"/></svg>
+        <div><h3>Διαφάνεια στα οικονομικά</h3><p>Καθαρή εικόνα για μισθώματα, κοινόχρηστα και έξοδα συντήρησης, με τακτική ενημέρωση και πλήρη παραστατικά.</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 35s11-10.5 11-19a11 11 0 0 0-22 0c0 8.5 11 19 11 19z"/><circle cx="20" cy="16" r="4"/></svg>
+        <div><h3>Τοπική γνώση</h3><p>Με έδρα στα Βριλήσσια γνωρίζουμε από κοντά την αγορά ακινήτων των βορείων προαστίων και μπορούμε να βρεθούμε γρήγορα στο ακίνητο.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="band deep" id="tropos">
+  <div class="wrap">
+    <h2 class="reveal">Πώς δουλεύουμε</h2>
+    <div class="steps reveal">
+      <div class="step"><h3>Γνωριμία και αυτοψία</h3><p>Βλέπουμε το ακίνητο από κοντά, συζητάμε τις ανάγκες σας και αξιολογούμε τη θέση και την κατάστασή του.</p></div>
+      <div class="step"><h3>Συμφωνία</h3><p>Ορίζουμε μίσθωμα, διάρκεια και υποχρεώσεις με σαφήνεια και τα αποτυπώνουμε σε έγγραφη σύμβαση.</p></div>
+      <div class="step"><h3>Διαχείριση</h3><p>Αναλαμβάνουμε την επικοινωνία, τις πληρωμές και τη συντήρηση, με έναν υπεύθυνο για κάθε ακίνητο.</p></div>
+      <div class="step"><h3>Ενημέρωση</h3><p>Τακτική και διαφανής ενημέρωση για ό,τι αφορά το ακίνητο, τα έσοδα και τις εργασίες.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band legal" id="stoixeia">
+  <div class="wrap">
+    <h2 class="reveal">Εταιρικά και φορολογικά στοιχεία</h2>
+    <p class="lead reveal">Τα στοιχεία της εταιρείας, όπως είναι καταχωρισμένα στο Γενικό Εμπορικό Μητρώο.</p>
+    <div class="sheet reveal" id="sheet">
+      <div class="cell"><small>Επωνυμία</small><b>SILICADE ΙΚΕ</b></div>
+      <div class="cell"><small>Νομική μορφή</small><b>Ιδιωτική Κεφαλαιουχική Εταιρεία</b></div>
+      <div class="cell"><small>ΑΦΜ</small><b class="num">800783495</b></div>
+      <div class="cell"><small>Δ.Ο.Υ.</small><b>ΚΕΦΟΔΕ Αττικής</b></div>
+      <div class="cell"><small>Αρ. ΓΕΜΗ</small><b class="num">140797101000</b></div>
+      <div class="cell"><small>Έδρα</small><b>Πηνειού 7, 152 35 Βριλήσσια</b></div>
+      <div class="cell full"><small>Δραστηριότητα</small><b>Εκμίσθωση και διαχείριση ιδιόκτητων ή μισθωμένων ακινήτων</b></div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn solid" id="copy" type="button">Αντιγραφή στοιχείων</button>
+      <a class="btn ghost" href="https://publicity.businessportal.gr/" target="_blank" rel="noopener">Αναζήτηση στο ΓΕΜΗ</a>
+      <span class="note" id="copied" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<section class="band light" id="epikoinonia">
+  <div class="wrap contact">
+    <div class="reveal">
+      <h2>Επικοινωνία</h2>
+      <address>SILICADE ΙΚΕ<br>Πηνειού 7<br>152 35 Βριλήσσια, Αττική</address>
+      <p class="hours">Για ραντεβού, επισκέψεις ακινήτων ή συνεργασία, επικοινωνήστε μαζί μας ή επισκεφθείτε μας στα γραφεία μας.</p>
+      <div class="cta" style="margin-top:22px">
+        <a class="btn solid" href="https://www.google.com/maps/search/?api=1&amp;query=%CE%A0%CE%B7%CE%BD%CE%B5%CE%B9%CE%BF%CF%8D+7%2C+%CE%92%CF%81%CE%B9%CE%BB%CE%AE%CF%83%CF%83%CE%B9%CE%B1+15235" target="_blank" rel="noopener">Οδηγίες στον χάρτη</a>
+      </div>
+    </div>
+    <div class="side reveal">
+    <div class="facts" id="perioxi" aria-label="Η περιοχή με μια ματιά">
+      <div><span>Δήμος</span><span>Βριλησσίων</span></div>
+      <div><span>Περιφερειακή ενότητα</span><span>Βόρειος Τομέας Αθηνών</span></div>
+      <div><span>Κύριος άξονας</span><span>Λεωφόρος Πεντέλης</span></div>
+      <div><span>Χαρακτήρας</span><span>Χαμηλή δόμηση, πολύ πράσινο</span></div>
+    </div>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%CE%A0%CE%B7%CE%BD%CE%B5%CE%B9%CE%BF%CF%8D+7%2C+%CE%92%CF%81%CE%B9%CE%BB%CE%AE%CF%83%CF%83%CE%B9%CE%B1+15235" target="_blank" rel="noopener" aria-label="Άνοιγμα της διεύθυνσης στο Google Maps">
+      <svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="600" height="340" fill="#f3f1ec"/>
+        <rect width="600" height="340" fill="#1d3a32" opacity=".1"/>
+        <g stroke="#f3f1ec" stroke-width="9" fill="none"><path d="M120 0 L170 340"/><path d="M300 0 L280 340"/><path d="M450 0 L500 340"/><path d="M0 80 L600 60"/><path d="M0 300 L600 290"/></g>
+        <path d="M0 210 C140 190 260 230 380 200 S560 150 600 160" stroke="#f3f1ec" stroke-width="22" fill="none"/>
+        <path d="M0 210 C140 190 260 230 380 200 S560 150 600 160" stroke="#e3804f" stroke-opacity=".45" stroke-width="14" fill="none"/>
+        <g fill="#1d3a32" opacity=".14"><rect x="190" y="90" width="70" height="80" rx="6"/><rect x="330" y="80" width="90" height="90" rx="6"/><rect x="30" y="100" width="70" height="70" rx="6"/><rect x="520" y="200" width="60" height="70" rx="6"/></g>
+        <g transform="translate(300 160)"><ellipse cx="0" cy="44" rx="18" ry="6" fill="#1d3a32" opacity=".25"/><path d="M0 44C-22 14-26 2-26-10a26 26 0 0 1 52 0c0 12-4 24-26 54z" fill="#e3804f"/><circle cy="-10" r="10" fill="#f3f1ec"/></g>
+      </svg>
+      <span>Πηνειού 7, Βριλήσσια</span>
+    </a>
+    </div>
+  </div>
+</section>
+
+<footer class="light">
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> SILICADE ΙΚΕ · Πηνειού 7, 152 35 Βριλήσσια</span>
+    <span>ΑΦΜ 800783495 · Δ.Ο.Υ. ΚΕΦΟΔΕ Αττικής · Αρ. ΓΕΜΗ 140797101000</span>
+  </div>
+</footer>
+
+<script>
+{
+  // always open at the top of the page, never at a remembered position or #section
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  window.scrollTo(0, 0);
+  window.addEventListener('load', () => window.scrollTo(0, 0));
+  // in-page links scroll smoothly without putting #section into the address
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', ev => {
+    const id = a.getAttribute('href').slice(1);
+    const el = id === 'top' ? document.body : document.getElementById(id);
+    if (!el) return;
+    ev.preventDefault();
+    if (id === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
+    else el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+
+  const yr = document.getElementById('yr');
+  yr.textContent = new Date().getFullYear();
+
+  const details = [
+    'SILICADE ΙΚΕ',
+    'ΑΦΜ: 800783495',
+    'Δ.Ο.Υ.: ΚΕΦΟΔΕ Αττικής',
+    'Αρ. ΓΕΜΗ: 140797101000',
+    'Έδρα: Πηνειού 7, 152 35 Βριλήσσια',
+    'Δραστηριότητα: Εκμίσθωση και διαχείριση ιδιόκτητων ή μισθωμένων ακινήτων'
+  ].join('\n');
+  const out = document.getElementById('copied');
+  document.getElementById('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(details); out.textContent = 'Τα στοιχεία αντιγράφηκαν.'; }
+    catch (e) { out.textContent = 'Η αντιγραφή δεν επιτρέπεται εδώ — επιλέξτε τα στοιχεία χειροκίνητα.'; }
+  });
+
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(el => io.observe(el));
+  } else items.forEach(el => el.classList.add('in'));
+}
+</script>
+</body>
+</html>
