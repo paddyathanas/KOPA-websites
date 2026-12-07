@@ -1132,23 +1132,6 @@ header.over .lang span{color:#fff}
     </div>
   </section>
 
-  <section class="block">
-    <div class="wrap">
-      <div class="head rv">
-        <div><span class="eyebrow">Συχνές ερωτήσεις</span><h2>Ό,τι θέλετε να ξέρετε</h2></div>
-        <p>Αν δεν βρίσκετε την απάντηση που ψάχνετε, καλέστε μας ή στείλτε μας email.</p>
-      </div>
-      <div class="faq rv">
-        <details><summary>Πότε γίνεται η χρέωση;</summary><p>Για να ξεκινήσουμε, πληρώνετε σήμερα μόνο την προπληρωμή. Η μηνιαία συνδρομή ξεκινά έναν μήνα μετά και χρεώνεται αυτόματα κάθε μήνα, την ίδια ημερομηνία, στην κάρτα που χρησιμοποιήσατε.</p></details>
-        <details><summary>Τι καλύπτει η προπληρωμή;</summary><p>Την κατοχύρωση του domain (π.χ. η-επιχείρησή-σας.gr), την ενοικίαση του server όπου φιλοξενείται η ιστοσελίδα σας και τις αρχικές τεχνικές ρυθμίσεις.</p></details>
-        <details><summary>Τι σημαίνει ελάχιστη δέσμευση;</summary><p>Είναι ο ελάχιστος χρόνος συνεργασίας: 6 μήνες για το Βασικό και το Advanced πακέτο και 1 χρόνος για το E-shop. Χρειάζεται για να καλυφθεί το κόστος ενοικίασης του server και των διαδικαστικών ρυθμίσεων. Μετά από αυτό το διάστημα η συνεργασία συνεχίζεται μήνα με μήνα.</p></details>
-        <details><summary>Είναι ασφαλές να βάλω την κάρτα μου;</summary><p>Ναι. Τα στοιχεία της κάρτας συμπληρώνονται μόνο στη σελίδα πληρωμής της Stripe, με κρυπτογραφημένη σύνδεση και επιβεβαίωση από την τράπεζά σας. Η KOPA δεν βλέπει ποτέ τον αριθμό της κάρτας σας.</p></details>
-        <details><summary>Πώς αλλάζω κάρτα ή βλέπω τις αποδείξεις μου;</summary><p id="faqPortal">Στείλτε μας email ή καλέστε μας και θα σας στείλουμε σύνδεσμο για να αλλάξετε κάρτα ή να δείτε το ιστορικό των πληρωμών σας.</p></details>
-        <details><summary>Δεν είμαι σίγουρος ποιο πακέτο μου ταιριάζει.</summary><p>Κανένα πρόβλημα. Καλέστε μας ή στείλτε μας ένα μήνυμα με λίγα λόγια για την επιχείρησή σας και θα σας προτείνουμε το πακέτο που σας ταιριάζει, χωρίς καμία δέσμευση.</p></details>
-      </div>
-    </div>
-  </section>
-
   <section class="block" style="padding-top:20px">
     <div class="wrap">
       <div class="head rv">
@@ -1602,9 +1585,9 @@ var PREP = [
     ["Μηνιαία χρέωση",function(p){return eur(p.monthly)}],
     ["Αλλαγές",function(p){return esc(p.changes)}],
     ["Ελάχιστη δέσμευση",function(p){return durNom(p.months)}],
+    ["Domain, hosting και διαχείριση",function(){return yes}],
     ["Online παραγγελίες ή κρατήσεις",function(p){return p.dynamic?yes:no}],
-    ["Βάση δεδομένων και σύστημα διαχείρισης",function(p){return p.dynamic?yes:no}],
-    ["Domain, hosting και διαχείριση",function(){return yes}]
+    ["Βάση δεδομένων και σύστημα διαχείρισης",function(p){return p.dynamic?yes:no}]
   ];
   $("#cmp").innerHTML='<thead><tr><th scope="col"><span class="hp">Χαρακτηριστικό</span></th>'+PACKAGES.map(function(p){return '<th scope="col">'+p.no+'<b>'+esc(p.name)+'</b></th>'}).join("")+'</tr></thead>'+
     '<tbody>'+rows.map(function(r){return '<tr><th scope="row">'+r[0]+'</th>'+PACKAGES.map(function(p){return '<td>'+r[1](p)+'</td>'}).join("")+'</tr>'}).join("")+'</tbody>';
@@ -1619,7 +1602,7 @@ var PREP = [
   if(PAY.priceNote){$("#priceNote").textContent=PAY.priceNote;$("#legalVat").textContent=PAY.priceNote}else{$("#priceNote").hidden=true;$("#legalVat").hidden=true}
   var ids=[];if(PAY.legalName)ids.push("Επωνυμία: "+PAY.legalName);if(PAY.afm)ids.push("ΑΦΜ: "+PAY.afm);if(PAY.gemi)ids.push("Αρ. ΓΕΜΗ: "+PAY.gemi);
   if(ids.length)$("#legalId").textContent=ids.join(" · ");else $("#legalId").hidden=true;
-  if(validLink(PAY.portal)||/^https:\/\/billing\.stripe\.com\//.test(PAY.portal)){
+  if($("#faqPortal")&&(validLink(PAY.portal)||/^https:\/\/billing\.stripe\.com\//.test(PAY.portal))){
     var fp=$("#faqPortal");fp.textContent="";
     fp.appendChild(document.createTextNode("Από τη σελίδα διαχείρισης της συνδρομής σας μπορείτε να αλλάξετε κάρτα και να δείτε όλες τις αποδείξεις σας. Θα σας ζητηθεί το email που χρησιμοποιήσατε στην πληρωμή."));
     var a=document.createElement("a");a.href=PAY.portal;a.target="_blank";a.rel="noopener";a.className="btn ghost sm";a.style.marginTop="14px";a.textContent="Διαχείριση συνδρομής";
