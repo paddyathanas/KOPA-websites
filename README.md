@@ -55,6 +55,7 @@ images/        οι φωτογραφίες, τα στιγμιότυπα των �
 3. **Settings → Public details**: URL όρων `https://kopa-websites.com/#oroi`.
 4. Για κάθε πακέτο φτιάξτε **Product** με δύο τιμές: μηνιαία (recurring, π.χ. 20€/μήνα) και εφάπαξ (one-time, π.χ. 50€ προπληρωμή).
 5. **Payment Links → New**: προσθέστε τη μηνιαία τιμή και την εφάπαξ στο ίδιο link. Ενεργοποιήστε:
+   - *Include a free trial* → **30 ημέρες**: έτσι σήμερα χρεώνεται μόνο η προπληρωμή και η μηνιαία συνδρομή ξεκινά έναν μήνα μετά (`PAY.firstMonthToday: false`)
    - *Require customers to accept your terms of service*
    - *Collect customers' addresses* / *Add custom fields* (π.χ. Επωνυμία, ΑΦΜ)
    - *After payment → Don't show confirmation page → Redirect* στο `https://kopa-websites.com/#pliromi-ok`
