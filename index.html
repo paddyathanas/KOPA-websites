@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://formsubmit.co; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>KOPA Web Design | Κατασκευή Ιστοσελίδων & E-shop σε Αθήνα και όλη την Ελλάδα</title>
 <meta name="description" content="KOPA Web Design: κατασκευή ιστοσελίδων, σχεδιασμός ιστοσελίδων και e-shop για κάθε επιχείρηση, σε Αθήνα και όλη την Ελλάδα. Hosting, διαχείριση και αλλαγές από εμάς. Ζητήστε προσφορά.">
 <meta name="keywords" content="KOPA, KOPA Web Design, KOPA websites, kopa-websites, κατασκευή ιστοσελίδων, κατασκευή ιστοσελίδας, κατασκευή ιστοσελίδων Αθήνα, κατασκευή ιστοσελίδων Ελλάδα, κατασκευή ιστοσελίδων τιμές, σχεδιασμός ιστοσελίδων, σχεδιασμός ιστοσελίδας, δημιουργία ιστοσελίδας, δημιουργία ιστοσελίδων, web design, web design Αθήνα, web design Ελλάδα, web designer, website design, website Αθήνα, ιστοσελίδες, ιστοσελίδα για επιχείρηση, επαγγελματική ιστοσελίδα, εταιρική ιστοσελίδα, κατασκευή e-shop, κατασκευή eshop, δημιουργία e-shop, ηλεκτρονικό κατάστημα, κατασκευή ηλεκτρονικού καταστήματος, eshop, responsive ιστοσελίδα, ιστοσελίδα για κινητά, hosting ιστοσελίδων, φιλοξενία ιστοσελίδας, διαχείριση ιστοσελίδας, υποστήριξη ιστοσελίδας, ιστοσελίδα για καφετέρια, ιστοσελίδα για εστιατόριο, ιστοσελίδα για κατάστημα, ιστοσελίδα για ιατρείο, ιστοσελίδα για επαγγελματίες, kataskevi istoselidon, kataskeui istoselidon, sxediasmos istoselidon, κατασκευη ιστοσελιδων, σχεδιασμος ιστοσελιδων">
@@ -537,6 +539,143 @@ header.over .lang span{color:#fff}
   .rv{opacity:1;transform:none}
   .splash{display:none}
 }
+
+/* ================= Πακέτα & πληρωμές ================= */
+.ph-pack{background:var(--dark)}
+.ph-pack .ph-bg{background:radial-gradient(90% 130% at 88% 0%,#24459e 0%,#162c6b 38%,#0f1b36 70%,#0a1226 100%)}
+.ph-pack .ph-bg::before{content:"";position:absolute;right:-4%;top:50%;transform:translateY(-50%);height:118%;aspect-ratio:1/1;background:url(images/kopa-k.webp) right center/contain no-repeat;opacity:.07}
+.ph-pack .ph-bg::after{background:linear-gradient(0deg,rgba(10,18,38,.6),rgba(10,18,38,0) 45%)}
+.trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.trust span{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:8px 15px;font-size:14.5px;font-weight:600}
+.trust svg{width:17px;height:17px;color:var(--gold);flex:none}
+
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.plan{position:relative;background:var(--paper);border-radius:24px;padding:32px 28px 28px;display:flex;flex-direction:column;border:1.5px solid var(--line);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.plan:hover{transform:translateY(-6px);box-shadow:0 28px 56px -28px rgba(22,23,27,.32);border-color:transparent}
+.plan .pno{font-weight:800;font-size:14px;color:var(--accent);letter-spacing:.04em}
+.plan .pkind{display:block;margin-top:18px;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.plan h3{font-size:clamp(25px,2.3vw,30px);margin:6px 0 12px}
+.plan .pdesc{color:var(--muted);font-size:15.5px;text-align:left}
+.ptag{position:absolute;top:22px;right:22px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:#e8edf8;color:var(--accent)}
+.price{display:flex;align-items:baseline;gap:6px;margin:26px 0 6px;padding-top:24px;border-top:1px solid var(--line)}
+.price b{font-size:clamp(48px,4.6vw,60px);font-weight:800;letter-spacing:-.045em;line-height:1}
+.price span{font-weight:700;color:var(--muted);font-size:17px}
+.setup{font-size:15px;color:var(--muted);margin-bottom:22px;text-align:left}
+.setup b{color:var(--ink)}
+.plan ul{list-style:none;padding:0;margin:0 0 28px;display:flex;flex-direction:column;gap:11px}
+.plan li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;font-weight:600;text-align:left}
+.plan li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/13px no-repeat}
+.plan li.key{color:var(--ink)}
+.plan.dk li.key{color:#fff}
+.plan li small{display:block;font-weight:500;color:var(--muted);font-size:14px}
+.plan .btn{margin-top:auto;justify-content:center;width:100%}
+.plan.dk{background:var(--dark);color:#f3f1ec;border-color:var(--dark)}
+.plan.dk .pno,.plan.dk .pkind{color:var(--gold)}
+.plan.dk .pdesc,.plan.dk .setup,.plan.dk .price span,.plan.dk li small{color:#a9adb8}
+.plan.dk .setup b{color:#fff}
+.plan.dk .price{border-top-color:#22345c}
+.plan.dk li::before{background-color:var(--gold)}
+.plan.dk .ptag{background:var(--gold);color:var(--dark)}
+.plan.dk .btn.solid{background:var(--gold);color:var(--dark)}.plan.dk .btn.solid:hover{background:#d8b871}
+.plan-custom{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr auto;gap:36px;align-items:center;background:linear-gradient(150deg,#24459e,#1e3a8a 60%,#162c6b);color:#fff;border-radius:24px;padding:clamp(28px,3.6vw,44px)}
+.plan-custom .pno{color:var(--gold);font-weight:800;font-size:14px}
+.plan-custom h3{font-size:clamp(26px,2.6vw,34px);margin:10px 0 10px}
+.plan-custom p{color:rgba(255,255,255,.86);font-size:16px}
+.plan-custom ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.plan-custom li{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15.5px;text-align:left}
+.plan-custom li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:9px}
+.plan-custom .btn{white-space:nowrap}
+.pnote{margin-top:18px;color:var(--muted);font-size:14.5px;text-align:center}
+
+/* Σύγκριση */
+.cmpw{background:var(--paper);border-radius:24px;padding:8px clamp(8px,2vw,22px);overflow-x:auto}
+.cmp{width:100%;border-collapse:collapse;min-width:640px;font-size:15.5px}
+.cmp th,.cmp td{padding:16px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp tr:last-child td{border-bottom:0}
+.cmp thead th{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.cmp thead th b{display:block;color:var(--ink);font-size:18px;letter-spacing:-.01em;text-transform:none;margin-top:2px}
+.cmp tbody th{font-weight:700;color:var(--muted);width:24%}
+.cmp td{font-weight:600}
+.cmp .yes{color:var(--accent);font-weight:800}
+.cmp .no{color:#b4b0a8}
+
+/* Ασφάλεια */
+.secure{display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:start}
+.secure h2{font-size:clamp(32px,4vw,50px);margin-top:12px}
+.secure .lead2{color:#b9bcc6;margin-top:18px;font-size:17.5px;text-align:left}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#22345c;border-radius:18px;overflow:hidden}
+.sgrid div{background:var(--dark);padding:26px 24px}
+.sgrid .ic{width:44px;height:44px;border-radius:12px;background:#1a2a4d;display:grid;place-items:center;color:var(--gold);margin-bottom:14px}
+.sgrid .ic svg{width:22px;height:22px}
+.sgrid h3{font-size:19px;letter-spacing:-.01em;margin-bottom:6px}
+.sgrid p{color:#a3a5ab;font-size:15px;text-align:left}
+.methods{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.methods span{font-size:13px;font-weight:700;padding:7px 13px;border-radius:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#e9e7e2}
+
+/* FAQ */
+.faq{display:flex;flex-direction:column;gap:12px;max-width:900px}
+.faq details{background:var(--paper);border-radius:16px;padding:0 24px;border:1px solid var(--line);transition:border-color .2s}
+.faq details[open]{border-color:var(--accent)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-weight:700;font-size:17.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:20px;font-weight:600;color:var(--accent);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);padding:0 0 22px;max-width:75ch}
+
+/* Επόμενα βήματα */
+.prep{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.prep div{background:var(--paper);border-radius:var(--radius);padding:26px 22px;border-top:3px solid var(--gold)}
+.prep .ic{width:46px;height:46px;border-radius:12px;background:#e8edf8;color:var(--accent);display:grid;place-items:center;margin-bottom:16px}
+.prep .ic svg{width:22px;height:22px}
+.prep h3{font-size:19px;letter-spacing:-.01em;margin-bottom:6px}
+.prep p{color:var(--muted);font-size:15px;text-align:left}
+.reassure{margin-top:18px;display:flex;align-items:center;gap:14px;background:#eef2fb;border-radius:16px;padding:18px 22px;color:var(--accent-d);font-weight:600}
+.reassure svg{width:24px;height:24px;flex:none}
+
+/* Παράθυρο πληρωμής */
+.mbox.paybox{max-width:540px;padding:34px clamp(22px,4vw,38px) 30px}
+.pay .type{color:var(--accent)}
+.pay h3{font-size:clamp(26px,3vw,32px);margin:8px 0 2px}
+.pay .pk{color:var(--muted);margin-bottom:20px}
+.sum{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:20px}
+.srow{display:flex;justify-content:space-between;gap:16px;padding:13px 16px;border-bottom:1px solid var(--line);font-size:15.5px}
+.srow:last-child{border-bottom:0}
+.srow span{color:var(--muted)}
+.srow b{text-align:right;white-space:nowrap}
+.srow.tot{background:var(--bg)}
+.srow.tot span{color:var(--ink);font-weight:700}
+.srow.tot b{font-size:20px;color:var(--accent)}
+.pay .consent a{color:var(--accent);font-weight:700}
+.pay .ferr,.pay .soonpay,.pay .consent{text-align:left}
+.paygo{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:.04em;font-size:17px}
+.paygo svg{width:19px;height:19px}
+.paynote{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;color:var(--muted);text-align:left}
+.paynote svg{width:18px;height:18px;flex:none;color:#1f8f4e;margin-top:2px}
+.pay .methods{margin-top:14px}
+.pay .methods span{background:var(--bg);border-color:var(--line);color:var(--muted)}
+.pay .soonpay{background:#fdf6e7;border:1px solid #efdcae;border-radius:12px;padding:14px 16px;font-size:15px;color:#6b5420;margin-bottom:16px;text-align:left}
+
+/* Όροι & επιβεβαίωση */
+.legal{background:var(--paper);border-radius:28px;padding:clamp(26px,4.5vw,60px);max-width:920px}
+.legal h2{font-size:clamp(21px,2.2vw,25px);margin:34px 0 10px;letter-spacing:-.01em}
+.legal h2:first-child{margin-top:0}
+.legal p,.legal li{color:var(--muted);font-size:16.5px}
+.legal ul{padding-left:22px;margin:8px 0 0;display:flex;flex-direction:column;gap:6px}
+.legal p+p{margin-top:10px}
+.legal a{color:var(--accent);font-weight:600}
+.legal .upd{font-size:14px;color:var(--muted);margin-bottom:26px}
+.okcard{background:var(--paper);border-radius:28px;padding:clamp(28px,4.5vw,56px);display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start;margin-bottom:34px}
+.okcard .okic{width:64px;height:64px;border-radius:50%;background:#1f8f4e;color:#fff;display:grid;place-items:center}
+.okcard .okic svg{width:32px;height:32px}
+.okcard h2{font-size:clamp(28px,3.2vw,40px);margin-bottom:10px}
+.okcard p{color:var(--muted);max-width:62ch}
+.okcard .cacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+
+@media (max-width:1060px){.plans{grid-template-columns:1fr 1fr}.plan-custom{grid-template-columns:1fr 1fr}.plan-custom .act{grid-column:1/-1}.prep{grid-template-columns:repeat(2,1fr)}.secure{grid-template-columns:1fr;gap:28px}}
+@media (max-width:760px){.plans{grid-template-columns:1fr}.plan-custom{grid-template-columns:1fr;gap:22px}.sgrid{grid-template-columns:1fr}.prep{grid-template-columns:1fr}.okcard{grid-template-columns:1fr}.faq details{padding:0 18px}.faq summary{font-size:16.5px}
+  .mnav{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.mnav::-webkit-scrollbar{display:none}.mnav a{font-size:clamp(10.5px,3vw,15px);padding:7px clamp(6px,2vw,16px)}}
+@media (min-width:430px) and (max-width:760px){.mnav{justify-content:center}}
+@media (min-width:761px) and (max-width:1060px){nav.main{gap:2px}nav.main a{padding:8px 10px;font-size:14.5px}}
 </style>
 </head>
 <body>
@@ -553,6 +692,7 @@ header.over .lang span{color:#fff}
     <nav class="main" aria-label="Κύριο μενού">
       <a href="#arxiki" data-nav="home">Αρχική</a>
       <a href="#erga" data-nav="erga">Έργα</a>
+      <a href="#paketa" data-nav="paketa">Πακέτα</a>
       <a href="#diadikasia" data-nav="diadikasia">Διαδικασία</a>
       <a href="#epikoinonia" data-nav="epikoinonia">Επικοινωνία</a>
     </nav>
@@ -560,7 +700,7 @@ header.over .lang span{color:#fff}
     <a class="btn dark sm" href="#prosfora">Ζητήστε Προσφορά</a></div>
   </div>
   <nav class="mnav wrap" aria-label="Μενού κινητού">
-    <a href="#arxiki" data-nav="home">Αρχική</a><a href="#erga" data-nav="erga">Έργα</a><a href="#diadikasia" data-nav="diadikasia">Διαδικασία</a><a href="#epikoinonia" data-nav="epikoinonia">Επικοινωνία</a>
+    <a href="#arxiki" data-nav="home">Αρχική</a><a href="#erga" data-nav="erga">Έργα</a><a href="#paketa" data-nav="paketa">Πακέτα</a><a href="#diadikasia" data-nav="diadikasia">Διαδικασία</a><a href="#epikoinonia" data-nav="epikoinonia">Επικοινωνία</a>
   </nav>
 </header>
 
@@ -678,7 +818,7 @@ header.over .lang span{color:#fff}
     <div class="wrap">
       <div class="next rv">
         <div><h2>Θέλετε μια τέτοια σελίδα για την επιχείρησή σας;</h2><p>Δείτε πώς δουλεύουμε ή επικοινωνήστε μαζί μας για ένα πρώτο σχέδιο, χωρίς δέσμευση.</p></div>
-        <div class="acts"><a class="btn solid" href="#epikoinonia">Επικοινωνία</a><a class="btn ghost light" href="#diadikasia">Η διαδικασία μας</a></div>
+        <div class="acts"><a class="btn solid" href="#paketa">Πακέτα &amp; τιμές</a><a class="btn ghost light" href="#epikoinonia">Επικοινωνία</a></div>
       </div>
     </div>
   </section>
@@ -699,7 +839,7 @@ header.over .lang span{color:#fff}
       <div class="grid" id="grid"></div>
       <div class="next">
         <div><h2>Η επόμενη μπορεί να είναι η δική σας.</h2><p>Για εταιρείες κάθε κλάδου, σε όλη την Ελλάδα.</p></div>
-        <div class="acts"><a class="btn solid" href="#prosfora">Ζητήστε Προσφορά</a><a class="btn ghost light" href="#paroxes">Δείτε τις παροχές</a></div>
+        <div class="acts"><a class="btn solid" href="#prosfora">Ζητήστε Προσφορά</a><a class="btn ghost light" href="#paketa">Πακέτα &amp; τιμές</a></div>
       </div>
     </div>
   </section>
@@ -924,12 +1064,200 @@ header.over .lang span{color:#fff}
   </section>
 </div>
 
+<!-- ================= ΠΑΚΕΤΑ ================= -->
+<div class="page" id="page-paketa" hidden>
+  <section class="hero works-hero photo-hero ph-pack">
+    <div class="ph-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="crumb"><a href="#arxiki">Αρχική</a> / Πακέτα</div>
+      <span class="eyebrow">Πακέτα &amp; Τιμές</span>
+      <h1>Επιλέξτε το πακέτο που σας ταιριάζει</h1>
+      <p class="lead">Ξεκάθαρες τιμές, χωρίς κρυφές χρεώσεις. Σε κάθε πακέτο αναλαμβάνουμε εμείς τον σχεδιασμό, το domain, τη φιλοξενία, το ανέβασμα online και τη διαχείριση. Διαλέξτε πακέτο και πληρώστε online με ασφάλεια, σε λίγα λεπτά.</p>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Ασφαλής πληρωμή μέσω Stripe</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Η κάρτα σας δεν περνά από εμάς</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Χωρίς κρυφές χρεώσεις</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:10px">
+    <div class="wrap">
+      <div class="plans" id="plans"></div>
+      <p class="pnote" id="priceNote"></p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv">
+        <div><span class="eyebrow">Σύγκριση</span><h2>Τα πακέτα με μια ματιά</h2></div>
+        <p>Όλα τα πακέτα περιλαμβάνουν μοναδικό design, σελίδα που λειτουργεί τέλεια σε κινητά, hosting και διαχείριση από εμάς.</p>
+      </div>
+      <div class="cmpw rv"><table class="cmp" id="cmp"></table></div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:20px">
+    <div class="wrap">
+      <div class="head rv">
+        <div><span class="eyebrow">Πώς πληρώνετε</span><h2>Τέσσερα απλά βήματα</h2></div>
+        <p>Η πληρωμή γίνεται online με κάρτα, Apple Pay ή Google Pay και ολοκληρώνεται σε λίγα λεπτά.</p>
+      </div>
+      <div class="steps">
+        <div class="step rv"><h3>Διαλέγετε πακέτο</h3><p>Πατάτε «Επιλογή πακέτου» και βλέπετε μια καθαρή σύνοψη με το ποσό που πληρώνετε σήμερα και τη μηνιαία χρέωση.</p></div>
+        <div class="step rv"><h3>Αποδέχεστε τους όρους</h3><p>Διαβάζετε τους όρους συνεργασίας και πληρωμών, ώστε να ξέρετε από την αρχή τι ακριβώς περιλαμβάνεται.</p></div>
+        <div class="step rv"><h3>Πληρώνετε με ασφάλεια</h3><p>Μεταφέρεστε στην ασφαλή σελίδα πληρωμής της Stripe, όπου συμπληρώνετε τα στοιχεία της κάρτας σας.</p></div>
+        <div class="step rv"><h3>Ξεκινάμε</h3><p>Λαμβάνετε απόδειξη στο email σας και επικοινωνούμε μαζί σας για να ξεκινήσουμε την ιστοσελίδα σας.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block dark-sec">
+    <div class="wrap">
+      <div class="secure">
+        <div class="rv">
+          <span class="eyebrow">Ασφάλεια πληρωμών</span>
+          <h2>Η πληρωμή σας είναι απόλυτα ασφαλής</h2>
+          <p class="lead2">Δεν ζητάμε ποτέ τα στοιχεία της κάρτας σας στη δική μας ιστοσελίδα. Η πληρωμή γίνεται στη σελίδα της Stripe, μιας από τις μεγαλύτερες εταιρείες online πληρωμών στον κόσμο, με την υψηλότερη πιστοποίηση ασφαλείας.</p>
+          <div class="methods"><span>Visa</span><span>Mastercard</span><span>Maestro</span><span>Apple Pay</span><span>Google Pay</span></div>
+        </div>
+        <div class="sgrid rv">
+          <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>Κρυπτογράφηση</h3><p>Όλη η επικοινωνία γίνεται με κρυπτογραφημένη σύνδεση HTTPS, από την αρχή μέχρι το τέλος.</p></div>
+          <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19"/><path d="M6 15h4"/></svg></span><h3>Η κάρτα μένει στη Stripe</h3><p>Η KOPA δεν βλέπει, δεν λαμβάνει και δεν αποθηκεύει τον αριθμό της κάρτας σας.</p></div>
+          <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="m10 12 1.5 1.5L14 11"/></svg></span><h3>Επιβεβαίωση από την τράπεζα</h3><p>Η πληρωμή επιβεβαιώνεται από την τράπεζά σας (3D Secure), π.χ. με κωδικό ή μέσα από την εφαρμογή της.</p></div>
+          <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Πιστοποίηση PCI DSS</h3><p>Η Stripe είναι πιστοποιημένη στο ανώτατο επίπεδο του διεθνούς προτύπου ασφαλείας για κάρτες.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="head rv">
+        <div><span class="eyebrow">Συχνές ερωτήσεις</span><h2>Ό,τι θέλετε να ξέρετε</h2></div>
+        <p>Αν δεν βρίσκετε την απάντηση που ψάχνετε, καλέστε μας ή στείλτε μας email.</p>
+      </div>
+      <div class="faq rv">
+        <details><summary>Πότε γίνεται η χρέωση;</summary><p>Σήμερα πληρώνετε την προπληρωμή μαζί με τον πρώτο μήνα. Στη συνέχεια, η μηνιαία χρέωση γίνεται αυτόματα κάθε μήνα, την ίδια ημερομηνία, στην κάρτα που χρησιμοποιήσατε.</p></details>
+        <details><summary>Τι καλύπτει η προπληρωμή;</summary><p>Την κατοχύρωση του domain (π.χ. η-επιχείρησή-σας.gr), την ενοικίαση του server όπου φιλοξενείται η ιστοσελίδα σας και τις αρχικές τεχνικές ρυθμίσεις.</p></details>
+        <details><summary>Τι σημαίνει ελάχιστη δέσμευση;</summary><p>Είναι ο ελάχιστος χρόνος συνεργασίας: 6 μήνες για το Βασικό και το Advanced πακέτο και 1 χρόνος για το E-shop. Χρειάζεται για να καλυφθεί το κόστος ενοικίασης του server και των διαδικαστικών ρυθμίσεων. Μετά από αυτό το διάστημα η συνεργασία συνεχίζεται μήνα με μήνα.</p></details>
+        <details><summary>Είναι ασφαλές να βάλω την κάρτα μου;</summary><p>Ναι. Τα στοιχεία της κάρτας συμπληρώνονται μόνο στη σελίδα πληρωμής της Stripe, με κρυπτογραφημένη σύνδεση και επιβεβαίωση από την τράπεζά σας. Η KOPA δεν βλέπει ποτέ τον αριθμό της κάρτας σας.</p></details>
+        <details><summary>Πώς αλλάζω κάρτα ή βλέπω τις αποδείξεις μου;</summary><p id="faqPortal">Στείλτε μας email ή καλέστε μας και θα σας στείλουμε σύνδεσμο για να αλλάξετε κάρτα ή να δείτε το ιστορικό των πληρωμών σας.</p></details>
+        <details><summary>Δεν είμαι σίγουρος ποιο πακέτο μου ταιριάζει.</summary><p>Κανένα πρόβλημα. Καλέστε μας ή στείλτε μας ένα μήνυμα με λίγα λόγια για την επιχείρησή σας και θα σας προτείνουμε το πακέτο που σας ταιριάζει, χωρίς καμία δέσμευση.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:20px">
+    <div class="wrap">
+      <div class="head rv">
+        <div><span class="eyebrow">Επόμενα βήματα</span><h2>Τι θα χρειαστούμε από εσάς</h2></div>
+        <p>Για να αποτυπώσουμε ακριβώς το ύφος της επιχείρησής σας, θα θέλαμε να μας στείλετε, αν τα έχετε ήδη διαθέσιμα:</p>
+      </div>
+      <div class="prep" data-prep></div>
+      <div class="reassure rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Αν δεν έχετε έτοιμο υλικό, μην ανησυχείτε καθόλου, μπορούμε να το διαμορφώσουμε μαζί από την αρχή.</span></div>
+      <div class="next">
+        <div><h2>Έχετε κάποια ερώτηση πριν ξεκινήσετε;</h2><p>Μιλήστε απευθείας μαζί μας, χωρίς καμία δέσμευση.</p></div>
+        <div class="acts"><a class="btn solid" href="#epikoinonia">Επικοινωνία</a><a class="btn ghost light" href="#erga">Δείτε τα έργα μας</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= ΟΡΟΙ ================= -->
+<div class="page" id="page-oroi" hidden>
+  <section class="hero works-hero">
+    <div class="wrap">
+      <div class="crumb"><a href="#arxiki">Αρχική</a> / <a href="#paketa">Πακέτα</a> / Όροι</div>
+      <span class="eyebrow">Όροι</span>
+      <h1>Όροι Συνεργασίας &amp; Πληρωμών</h1>
+      <p class="lead">Οι όροι που ισχύουν όταν επιλέγετε και πληρώνετε online ένα από τα πακέτα της KOPA.</p>
+    </div>
+  </section>
+  <section class="block" style="padding-top:10px">
+    <div class="wrap">
+      <div class="legal">
+        <h2>1. Ποιοι είμαστε</h2>
+        <p>Οι υπηρεσίες παρέχονται από την KOPA Web Design, με έδρα στη Ζωγράφου 157 73.</p>
+        <p id="legalId"></p>
+        <p>Επικοινωνία: <a data-cfg="email" data-href="mailto"></a>, τηλέφωνο <a data-cfg="phone" data-href="tel"></a>.</p>
+
+        <h2>2. Πακέτα και τιμές</h2>
+        <p>Τα πακέτα, οι τιμές, οι αλλαγές που περιλαμβάνονται και η ελάχιστη διάρκεια κάθε πακέτου περιγράφονται στη σελίδα <a href="#paketa">Πακέτα</a>. Οι τιμές είναι σε ευρώ.</p>
+        <p id="legalVat"></p>
+
+        <h2>3. Πληρωμή</h2>
+        <ul>
+          <li>Η πληρωμή γίνεται online με κάρτα, Apple Pay ή Google Pay, μέσω της Stripe.</li>
+          <li>Με την ολοκλήρωση της παραγγελίας χρεώνεται η προπληρωμή μαζί με τον πρώτο μήνα.</li>
+          <li>Η μηνιαία χρέωση γίνεται στη συνέχεια αυτόματα, κάθε μήνα την ίδια ημερομηνία, στην ίδια κάρτα.</li>
+          <li>Για κάθε χρέωση λαμβάνετε απόδειξη στο email σας.</li>
+        </ul>
+
+        <h2>4. Προπληρωμή</h2>
+        <p>Η προπληρωμή καλύπτει την κατοχύρωση του domain, την ενοικίαση του server και τις αρχικές τεχνικές ρυθμίσεις. Επειδή τα έξοδα αυτά πραγματοποιούνται αμέσως, η προπληρωμή δεν επιστρέφεται αφού κατοχυρωθεί το domain.</p>
+
+        <h2>5. Ελάχιστη διάρκεια και διακοπή</h2>
+        <ul>
+          <li>Βασικό και Advanced πακέτο: ελάχιστη διάρκεια συνεργασίας 6 μηνών.</li>
+          <li>Πακέτο E-shop / Online Παραγγελίες: ελάχιστη διάρκεια συνεργασίας 1 έτους.</li>
+          <li>Η ελάχιστη διάρκεια καλύπτει το κόστος ενοικίασης του server και των διαδικαστικών ρυθμίσεων. Αν η συνεργασία διακοπεί νωρίτερα, οι μηνιαίες χρεώσεις έως το τέλος της ελάχιστης διάρκειας παραμένουν οφειλόμενες.</li>
+          <li>Μετά την ελάχιστη διάρκεια η συνεργασία συνεχίζεται μήνα με μήνα. Μπορείτε να τη διακόψετε ενημερώνοντάς μας με email πριν από την επόμενη μηνιαία χρέωση.</li>
+        </ul>
+
+        <h2>6. Αλλαγές στην ιστοσελίδα</h2>
+        <p>Οι αλλαγές που περιλαμβάνονται σε κάθε πακέτο ισχύουν μετά το ανέβασμα της ιστοσελίδας online. Αλλαγές πέρα από όσες περιλαμβάνει το πακέτο σας ή μεγαλύτερες νέες λειτουργίες κοστολογούνται ξεχωριστά, αφού συμφωνήσουμε μαζί.</p>
+
+        <h2>7. Αποτυχημένη πληρωμή</h2>
+        <p>Αν μια μηνιαία χρέωση δεν ολοκληρωθεί, θα σας ενημερώσουμε ώστε να ενημερώσετε την κάρτα σας. Αν η οφειλή παραμείνει ανεξόφλητη, μπορεί να διακοπεί προσωρινά η λειτουργία της ιστοσελίδας, αφού σας ειδοποιήσουμε.</p>
+
+        <h2>8. Ασφάλεια και προσωπικά δεδομένα</h2>
+        <p>Τα στοιχεία της κάρτας σας τα επεξεργάζεται αποκλειστικά η Stripe, πιστοποιημένη κατά PCI DSS. Η KOPA δεν βλέπει και δεν αποθηκεύει τον αριθμό της κάρτας σας. Κρατάμε μόνο τα στοιχεία που χρειάζονται για τη συνεργασία (όνομα, email, τηλέφωνο, στοιχεία επιχείρησης και ιστορικό πληρωμών), σύμφωνα με τον Γενικό Κανονισμό Προστασίας Δεδομένων (GDPR). Για πρόσβαση, διόρθωση ή διαγραφή των στοιχείων σας, γράψτε μας στο <a data-cfg="email" data-href="mailto"></a>.</p>
+
+        <h2>9. Επικοινωνία</h2>
+        <p>Για οποιαδήποτε ερώτηση σχετικά με τους όρους, την πληρωμή ή τη συνεργασία μας, επικοινωνήστε μαζί μας Δευτέρα έως Παρασκευή, 9:30 με 19:30.</p>
+      </div>
+      <div class="next">
+        <div><h2>Είστε έτοιμοι να ξεκινήσουμε;</h2><p>Επιστρέψτε στα πακέτα και διαλέξτε αυτό που σας ταιριάζει.</p></div>
+        <div class="acts"><a class="btn solid" href="#paketa">Τα πακέτα μας</a><a class="btn ghost light" href="#epikoinonia">Επικοινωνία</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= ΕΠΙΤΥΧΗΣ ΠΛΗΡΩΜΗ ================= -->
+<div class="page" id="page-pliromi-ok" hidden>
+  <section class="hero works-hero">
+    <div class="wrap">
+      <div class="crumb"><a href="#arxiki">Αρχική</a> / <a href="#paketa">Πακέτα</a> / Ολοκλήρωση</div>
+      <span class="eyebrow">Ολοκλήρωση</span>
+      <h1>Ευχαριστούμε για την εμπιστοσύνη!</h1>
+    </div>
+  </section>
+  <section class="block" style="padding-top:10px">
+    <div class="wrap">
+      <div class="okcard">
+        <span class="okic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>
+        <div>
+          <h2>Η παραγγελία σας ολοκληρώθηκε</h2>
+          <p>Θα λάβετε σε λίγο την απόδειξη πληρωμής στο email σας. Θα επικοινωνήσουμε μαζί σας σύντομα για να ξεκινήσουμε την ιστοσελίδα σας.</p>
+          <p style="margin-top:10px">Για να κερδίσουμε χρόνο, μπορείτε να μας στείλετε ήδη στο <a data-cfg="email" data-href="mailto"></a> όσα από τα παρακάτω έχετε διαθέσιμα.</p>
+          <div class="cacts"><a class="btn solid" data-cfg-href="mailto" href="#">Στείλτε μας υλικό με email</a><a class="btn ghost" data-cfg-href="tel" href="#">Κλήση</a></div>
+        </div>
+      </div>
+      <div class="prep" data-prep></div>
+      <div class="reassure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Αν δεν έχετε έτοιμο υλικό, μην ανησυχείτε καθόλου, μπορούμε να το διαμορφώσουμε μαζί από την αρχή.</span></div>
+    </div>
+  </section>
+</div>
+
 </main>
 
 <footer>
   <div class="wrap">
     <span>© <span id="yr"></span> KOPA Web Design · Κατασκευή ιστοσελίδων, σχεδιασμός ιστοσελίδων &amp; e-shop · Σε Αθήνα &amp; όλη την Ελλάδα</span>
-    <span class="flinks"><a href="#erga">Έργα</a><a href="#diadikasia">Διαδικασία</a><a href="#epikoinonia">Επικοινωνία</a><a href="#arxiki">Αρχική ↑</a></span>
+    <span class="flinks"><a href="#erga">Έργα</a><a href="#paketa">Πακέτα</a><a href="#oroi">Όροι</a><a href="#diadikasia">Διαδικασία</a><a href="#epikoinonia">Επικοινωνία</a><a href="#arxiki">Αρχική ↑</a></span>
   </div>
 </footer>
 
@@ -1061,6 +1389,7 @@ var lastFocus=null;
 function openP(id){
   var p=PROJECTS.find(function(x){return x.id===id});if(!p)return;
   lastFocus=document.activeElement;
+  $("#mbox").className="mbox";
   $("#mbox").innerHTML='<button class="mclose" aria-label="Κλείσιμο">×</button>'+
     '<div class="mgrid"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span>'+p.domain+'.gr</span></div><div class="shot">'+preview(p)+'</div></div>'+
     '<div class="mphone">'+(p.mob?'<img src="'+p.mob+'" alt="Η σελίδα του '+p.name+' σε κινητό">':preview(p))+'</div></div>'+
@@ -1087,11 +1416,11 @@ addEventListener("scroll",function(){$("#hdr").classList.toggle("scrolled",scrol
 var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.12}):null;
 document.querySelectorAll(".rv").forEach(function(el,i){if(io)io.observe(el);else el.classList.add("in")});
 
-/* Router: #erga, #diadikasia, #epikoinonia = ξεχωριστές σελίδες, οτιδήποτε άλλο = αρχική */
+/* Router: #erga, #paketa, #diadikasia, #epikoinonia, #prosfora, #oroi, #pliromi-ok = ξεχωριστές σελίδες, οτιδήποτε άλλο = αρχική */
 var current=null;
 function route(){
   var h=location.hash.slice(1)||"arxiki";
-  var PAGES=["erga","diadikasia","epikoinonia","prosfora"];
+  var PAGES=["erga","paketa","diadikasia","epikoinonia","prosfora","oroi","pliromi-ok"];
   var page=PAGES.indexOf(h)>-1?h:"home";
   var go=function(){
     ["home"].concat(PAGES).forEach(function(n){$("#page-"+n).hidden=n!==page});
@@ -1174,6 +1503,185 @@ route();
   $("#qNew").addEventListener("click",function(){if(this.textContent==="Νέο αίτημα")f.reset();newCap();$("#qHuman").checked=false;$("#qCapQ").hidden=true;formStart=Date.now();f.hidden=false;done.hidden=true});
 })();
 
+/* =========================================================
+   ΠΑΚΕΤΑ & ΠΛΗΡΩΜΕΣ: αλλάξτε τιμές και συνδέσμους εδώ
+   payLink = ο σύνδεσμος πληρωμής (Payment Link) από τη Stripe, π.χ. https://buy.stripe.com/xxxx
+   Όσο ένα payLink είναι κενό, το κουμπί στέλνει τον πελάτη στη φόρμα «Ζητήστε Προσφορά».
+   Ο αριθμός της κάρτας ΔΕΝ συμπληρώνεται ποτέ εδώ, μόνο στη σελίδα της Stripe.
+   ========================================================= */
+var PAY = {
+  /* Μόνο σύνδεσμοι πληρωμής από αυτά τα domain επιτρέπονται (προστασία από αλλοίωση συνδέσμων) */
+  allowedHosts: ["buy.stripe.com", "checkout.stripe.com"],
+  /* Σύνδεσμος «Customer portal» της Stripe για αλλαγή κάρτας / αποδείξεις (https://billing.stripe.com/p/login/...) */
+  portal: "",
+  /* true = σήμερα χρεώνεται η προπληρωμή ΜΑΖΙ με τον 1ο μήνα */
+  firstMonthToday: true,
+  /* Σημείωση κάτω από τις τιμές, π.χ. "Οι τιμές περιλαμβάνουν ΦΠΑ 24%." */
+  priceNote: "",
+  /* Νομικά στοιχεία για τους Όρους (εμφανίζονται μόνο όταν συμπληρωθούν) */
+  legalName: "",
+  afm: "",
+  gemi: ""
+};
+
+var PACKAGES = [
+  { id:"basic", no:"01", name:"Βασικό Πακέτο", kind:"Απλή Ιστοσελίδα",
+    setup:50, setupFor:"για domain και ενοικίαση server", monthly:20, months:6,
+    changes:"1 αλλαγή ανά 2 μήνες",
+    desc:"Ιδανικό για επαγγελματική προβολή, παρουσίαση υπηρεσιών, στοιχεία επικοινωνίας και σύνδεση με Social Media.",
+    incl:["Παρουσίαση υπηρεσιών και στοιχεία επικοινωνίας","Σύνδεση με Social Media","Domain, hosting και ανέβασμα online"],
+    svc:"Κατασκευή Ιστοσελίδας",
+    payLink:"" },
+  { id:"advanced", no:"02", name:"Advanced Πακέτο", kind:"Απλή Ιστοσελίδα", tag:"Συχνές αλλαγές",
+    setup:50, setupFor:"για domain και ενοικίαση server", monthly:35, months:6,
+    changes:"Έως 2 αλλαγές τον μήνα",
+    desc:"Κατάλληλο για επιχειρήσεις που χρειάζονται συχνές ανανεώσεις.",
+    incl:["Ό,τι περιλαμβάνει το Βασικό Πακέτο","Συχνές ανανεώσεις σε τιμές, φωτογραφίες και κείμενα","Domain, hosting και ανέβασμα online"],
+    svc:"Κατασκευή Ιστοσελίδας",
+    payLink:"" },
+  { id:"eshop", no:"03", name:"Πακέτο E-shop / Online Παραγγελίες", kind:"Δυναμική Ιστοσελίδα", tag:"Πλήρες e-shop", dark:true, dynamic:true,
+    setup:200, setupFor:"", monthly:50, months:12,
+    changes:"Έως 2 αλλαγές τον μήνα",
+    desc:"Πλήρης δυναμική ιστοσελίδα με δυνατότητα online παραγγελίας ή κρατήσεων, βάση δεδομένων και σύστημα διαχείρισης.",
+    incl:["Online παραγγελίες ή κρατήσεις","Βάση δεδομένων και σύστημα διαχείρισης","Domain, hosting και ανέβασμα online"],
+    svc:"Κατασκευή E-shop",
+    payLink:"" }
+];
+
+var PREP = [
+  { t:"Το λογότυπό σας", d:"Σε όποια μορφή το έχετε. Αν δεν υπάρχει ακόμα, το συζητάμε μαζί.",
+    i:'<path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/>' },
+  { t:"Φωτογραφίες", d:"Φωτογραφίες του χώρου, των προϊόντων ή των υπηρεσιών σας.",
+    i:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 16-5-5-8 8"/>' },
+  { t:"Κείμενα", d:"Τυχόν κείμενα που θέλετε να εμφανίζονται στην ιστοσελίδα σας.",
+    i:'<path d="M4 6h16M4 12h16M4 18h10"/>' },
+  { t:"Το στυλ σας", d:"Οποιαδήποτε προτίμηση έχετε στα χρώματα, το στυλ ή κάποιο παράδειγμα ιστοσελίδας που σας αρέσει.",
+    i:'<circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4c3.1 0 5.6-2.5 5.6-5.6C23 5.4 18 2 12 2z"/>' }
+];
+
+(function(){
+  function eur(n){return n+"€"}
+  function durGen(m){return m%12===0?(m===12?"1 έτους":(m/12)+" ετών"):m+" μηνών"}
+  function durNom(m){return m%12===0?(m===12?"1 χρόνος":(m/12)+" χρόνια"):m+" μήνες"}
+  function tr(s){return LANG==="en"&&typeof trStr==="function"&&trStr(s)||s}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function validLink(s){
+    if(!s)return false;
+    try{var u=new URL(s);return u.protocol==="https:"&&PAY.allowedHosts.indexOf(u.hostname)>-1}catch(e){return false}
+  }
+  var lock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+  var shield='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>';
+  var next='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+
+  /* Κάρτες πακέτων */
+  $("#plans").innerHTML=PACKAGES.map(function(p){
+    return '<article class="plan rv'+(p.dark?" dk":"")+'" id="paketo-'+p.id+'">'+
+      (p.tag?'<span class="ptag">'+esc(p.tag)+'</span>':'')+
+      '<span class="pno">'+p.no+'</span><span class="pkind">'+esc(p.kind)+'</span>'+
+      '<h3>'+esc(p.name)+'</h3><p class="pdesc">'+esc(p.desc)+'</p>'+
+      '<div class="price"><b>'+eur(p.monthly)+'</b><span>/μήνα</span></div>'+
+      '<p class="setup">+ <b>'+eur(p.setup)+'</b> '+(p.setupFor?esc("προπληρωμή "+p.setupFor):"προπληρωμή")+'</p>'+
+      '<ul><li class="key"><span>'+esc(p.changes)+'<small>μετά το ανέβασμα της ιστοσελίδας online</small></span></li>'+
+      '<li class="key">Ελάχιστη δέσμευση '+durGen(p.months)+'</li>'+
+      p.incl.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'+
+      '<button class="btn solid" type="button" data-buy="'+p.id+'">Επιλογή πακέτου '+next+'</button>'+
+    '</article>';
+  }).join("")+
+  '<article class="plan-custom rv" id="paketo-custom">'+
+    '<div><span class="pno">04</span><h3>Ειδική Κατασκευή (Custom Project)</h3><p>Σε περίπτωση που έχετε διαφορετικές απαιτήσεις ή χρειάζεστε μια πιο εξειδικευμένη εφαρμογή που δεν καλύπτεται από τα παραπάνω πακέτα, μπορούμε να σχεδιάσουμε μια λύση αποκλειστικά στα μέτρα σας.</p></div>'+
+    '<div><h4 class="subh" style="margin:0 0 14px">Τι χρειαζόμαστε</h4><ul><li>Μια σύντομη περιγραφή του project</li><li>Τις λειτουργίες που θέλετε</li><li>Το ενδεικτικό σας budget</li></ul></div>'+
+    '<div class="act"><button class="btn gold" type="button" data-custom>Ζητήστε πρόταση '+next+'</button></div>'+
+  '</article>';
+
+  /* Πίνακας σύγκρισης */
+  var yes='<span class="yes">✓ Ναι</span>',no='<span class="no">—</span>';
+  var rows=[
+    ["Τύπος",function(p){return esc(p.kind)}],
+    ["Προπληρωμή",function(p){return eur(p.setup)}],
+    ["Μηνιαία χρέωση",function(p){return eur(p.monthly)}],
+    ["Αλλαγές",function(p){return esc(p.changes)}],
+    ["Ελάχιστη δέσμευση",function(p){return durNom(p.months)}],
+    ["Online παραγγελίες ή κρατήσεις",function(p){return p.dynamic?yes:no}],
+    ["Βάση δεδομένων και σύστημα διαχείρισης",function(p){return p.dynamic?yes:no}],
+    ["Domain, hosting και διαχείριση",function(){return yes}]
+  ];
+  $("#cmp").innerHTML='<thead><tr><th scope="col"><span class="hp">Χαρακτηριστικό</span></th>'+PACKAGES.map(function(p){return '<th scope="col">'+p.no+'<b>'+esc(p.name)+'</b></th>'}).join("")+'</tr></thead>'+
+    '<tbody>'+rows.map(function(r){return '<tr><th scope="row">'+r[0]+'</th>'+PACKAGES.map(function(p){return '<td>'+r[1](p)+'</td>'}).join("")+'</tr>'}).join("")+'</tbody>';
+
+  /* Τι χρειαζόμαστε */
+  document.querySelectorAll("[data-prep]").forEach(function(el){
+    el.innerHTML=PREP.map(function(x){return '<div class="rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+x.i+'</svg></span><h3>'+esc(x.t)+'</h3><p>'+esc(x.d)+'</p></div>'}).join("");
+  });
+  document.querySelectorAll("#page-paketa .rv:not(.in),#page-pliromi-ok .rv:not(.in)").forEach(function(el){if(io)io.observe(el);else el.classList.add("in")});
+
+  /* Σημειώσεις & στοιχεία */
+  if(PAY.priceNote){$("#priceNote").textContent=PAY.priceNote;$("#legalVat").textContent=PAY.priceNote}else{$("#priceNote").hidden=true;$("#legalVat").hidden=true}
+  var ids=[];if(PAY.legalName)ids.push("Επωνυμία: "+PAY.legalName);if(PAY.afm)ids.push("ΑΦΜ: "+PAY.afm);if(PAY.gemi)ids.push("Αρ. ΓΕΜΗ: "+PAY.gemi);
+  if(ids.length)$("#legalId").textContent=ids.join(" · ");else $("#legalId").hidden=true;
+  if(validLink(PAY.portal)||/^https:\/\/billing\.stripe\.com\//.test(PAY.portal)){
+    var fp=$("#faqPortal");fp.textContent="";
+    fp.appendChild(document.createTextNode("Από τη σελίδα διαχείρισης της συνδρομής σας μπορείτε να αλλάξετε κάρτα και να δείτε όλες τις αποδείξεις σας. Θα σας ζητηθεί το email που χρησιμοποιήσατε στην πληρωμή."));
+    var a=document.createElement("a");a.href=PAY.portal;a.target="_blank";a.rel="noopener";a.className="btn ghost sm";a.style.marginTop="14px";a.textContent="Διαχείριση συνδρομής";
+    fp.appendChild(document.createElement("br"));fp.appendChild(a);
+  }
+
+  /* Φόρμα προσφοράς με έτοιμο μήνυμα */
+  function prefillQuote(msg,svc){
+    var f=$("#qf");f.hidden=false;$("#qDone").hidden=true;$("#qPrev").hidden=true;
+    f.querySelectorAll("input[name=svc]").forEach(function(i){i.checked=i.value===svc});
+    $("#qMsg").value=msg;location.hash="#prosfora";
+  }
+
+  /* Παράθυρο σύνοψης & πληρωμής */
+  var cur=null;
+  function openPay(id){
+    var p=PACKAGES.find(function(x){return x.id===id});if(!p)return;cur=p;
+    lastFocus=document.activeElement;
+    var today=p.setup+(PAY.firstMonthToday?p.monthly:0),ok=validLink(p.payLink);
+    var m=$("#mbox");m.className="mbox paybox";
+    m.innerHTML='<button class="mclose" aria-label="Κλείσιμο">×</button><div class="pay">'+
+      '<span class="type">Σύνοψη παραγγελίας</span><h3 id="mTitle">'+esc(p.name)+'</h3><p class="pk">'+esc(p.kind)+'</p>'+
+      '<div class="sum">'+
+        '<div class="srow"><span>Προπληρωμή</span><b>'+eur(p.setup)+'</b></div>'+
+        (PAY.firstMonthToday?'<div class="srow"><span>Πρώτος μήνας</span><b>'+eur(p.monthly)+'</b></div>':'')+
+        '<div class="srow tot"><span>Σήμερα πληρώνετε</span><b>'+eur(today)+'</b></div>'+
+        '<div class="srow"><span>Στη συνέχεια, κάθε μήνα</span><b>'+eur(p.monthly)+'</b></div>'+
+        '<div class="srow"><span>Ελάχιστη δέσμευση</span><b>'+durNom(p.months)+'</b></div>'+
+        '<div class="srow"><span>Αλλαγές</span><b>'+esc(p.changes)+'</b></div>'+
+      '</div>'+
+      (ok?'<label class="consent"><input type="checkbox" id="payOk"><span>Έχω διαβάσει και αποδέχομαι τους <a href="#oroi" target="_blank">Όρους Συνεργασίας &amp; Πληρωμών</a></span></label><p class="ferr" id="payErr" role="alert"></p>'+
+          '<button class="submit paygo" type="button" id="payGo">'+lock+'<span>Συνέχεια στην ασφαλή πληρωμή</span></button>'+
+          '<p class="paynote">'+shield+'<span>Θα μεταφερθείτε στην ασφαλή σελίδα πληρωμής της Stripe. Τα στοιχεία της κάρτας σας δεν περνούν και δεν αποθηκεύονται στην KOPA.</span></p>'+
+          '<div class="methods"><span>Visa</span><span>Mastercard</span><span>Maestro</span><span>Apple Pay</span><span>Google Pay</span></div>'
+        :'<p class="soonpay">Η online πληρωμή για αυτό το πακέτο ενεργοποιείται σύντομα. Στείλτε μας αίτημα και θα επικοινωνήσουμε μαζί σας για να ολοκληρώσουμε την παραγγελία.</p>'+
+          '<button class="submit paygo" type="button" id="payAsk"><span>Συνέχεια με αίτημα</span></button>')+
+    '</div>';
+    $("#ov").classList.add("open");document.body.style.overflow="hidden";
+    setTimeout(function(){var c=$("#payOk")||$("#payAsk");c&&c.focus()},40);
+  }
+  function go(){
+    var p=cur;if(!p||!validLink(p.payLink))return;
+    if(!$("#payOk").checked){$("#payErr").textContent=tr("Για να συνεχίσετε, αποδεχτείτε τους Όρους Συνεργασίας & Πληρωμών.");$("#payOk").focus();return}
+    var u=new URL(p.payLink);
+    u.searchParams.set("client_reference_id","kopa-"+p.id);
+    u.searchParams.set("locale",LANG==="en"?"en":"el");
+    var b=$("#payGo");b.disabled=true;b.lastChild.textContent=tr("Μεταφορά στη σελίδα πληρωμής…");
+    location.assign(u.toString());
+  }
+  document.addEventListener("click",function(e){
+    var b=e.target.closest("[data-buy]");if(b){openPay(b.dataset.buy);return}
+    if(e.target.closest("[data-custom]")){
+      prefillQuote(LANG==="en"?"Custom Project\n\nShort description of the project:\n\nFeatures I need:\n\nIndicative budget:\n":"Ειδική Κατασκευή (Custom Project)\n\nΣύντομη περιγραφή του project:\n\nΛειτουργίες που θέλω:\n\nΕνδεικτικό budget:\n","Άλλο");return}
+    if(e.target.closest("#payGo")){go();return}
+    if(e.target.closest("#payAsk")&&cur){
+      var p=cur;closeP();
+      prefillQuote((LANG==="en"?"I'm interested in the package: ":"Ενδιαφέρομαι για το πακέτο: ")+tr(p.name)+" ("+tr(p.kind)+")",p.svc);return}
+  });
+  document.addEventListener("change",function(e){if(e.target.id==="payOk"&&e.target.checked)$("#payErr").textContent=""});
+  /* Αν ο πελάτης γυρίσει πίσω από τη Stripe, ενεργοποιούμε ξανά το κουμπί */
+  addEventListener("pageshow",function(ev){if(ev.persisted){var b=$("#payGo");if(b){b.disabled=false;b.lastChild.textContent=tr("Συνέχεια στην ασφαλή πληρωμή")}}});
+})();
+
 /* Διάφανο header πάνω από τη φωτογραφία */
 function hdrState(){
   var h=$("#hdr"),hero=$("#arxiki");
@@ -1195,6 +1703,10 @@ var I18N_PAT=[
   [/^Δεν ήταν δυνατή η αποστολή αυτή τη στιγμή\. Δοκιμάστε ξανά σε λίγο ή καλέστε μας στο (.+)\.$/,"Sending was not possible right now. Please try again shortly or call us on $1."],
   [/^Αντιγράφηκε: (.+)$/,"Copied: $1"]
 ];
+
+/* Μεταφράσεις για Πακέτα, Όρους, Ολοκλήρωση */
+Object.assign(I18N_EN,{"/ Όροι": "/ Terms", "/ Ολοκλήρωση": "/ Completed", "/ Πακέτα": "/ Packages", ", τηλέφωνο": ", phone", ". Οι τιμές είναι σε ευρώ.": ". Prices are in euros.", "/μήνα": "/month", "1 αλλαγή ανά 2 μήνες": "1 change every 2 months", "1 χρόνος": "1 year", "1. Ποιοι είμαστε": "1. Who we are", "2. Πακέτα και τιμές": "2. Packages and prices", "3. Πληρωμή": "3. Payment", "4. Προπληρωμή": "4. Upfront payment", "5. Ελάχιστη διάρκεια και διακοπή": "5. Minimum term and cancellation", "6. Αλλαγές στην ιστοσελίδα": "6. Changes to the website", "7. Αποτυχημένη πληρωμή": "7. Failed payments", "8. Ασφάλεια και προσωπικά δεδομένα": "8. Security and personal data", "9. Επικοινωνία": "9. Contact", "Advanced Πακέτο": "Advanced Package", "Domain, hosting και ανέβασμα online": "Domain, hosting and going live", "Domain, hosting και διαχείριση": "Domain, hosting and management", "Online παραγγελίες ή κρατήσεις": "Online orders or bookings", "Έχετε κάποια ερώτηση πριν ξεκινήσετε;": "Any questions before you start?", "Έχω διαβάσει και αποδέχομαι τους": "I have read and accept the", "Έως 2 αλλαγές τον μήνα": "Up to 2 changes per month", "Ό,τι θέλετε να ξέρετε": "Everything you need to know", "Ό,τι περιλαμβάνει το Βασικό Πακέτο": "Everything in the Basic Package", "Όλα τα πακέτα περιλαμβάνουν μοναδικό design, σελίδα που λειτουργεί τέλεια σε κινητά, hosting και διαχείριση από εμάς.": "Every package includes a unique design, a site that works perfectly on mobile, hosting and management by us.", "Όλη η επικοινωνία γίνεται με κρυπτογραφημένη σύνδεση HTTPS, από την αρχή μέχρι το τέλος.": "Everything travels over an encrypted HTTPS connection, from start to finish.", "Όροι": "Terms", "Όροι Συνεργασίας & Πληρωμών": "Terms of Service & Payment", "Όρους Συνεργασίας & Πληρωμών": "Terms of Service & Payment", "Αλλαγές": "Changes", "Αν δεν έχετε έτοιμο υλικό, μην ανησυχείτε καθόλου, μπορούμε να το διαμορφώσουμε μαζί από την αρχή.": "If you don't have any material ready, don't worry at all, we can put it together with you from scratch.", "Αν δεν βρίσκετε την απάντηση που ψάχνετε, καλέστε μας ή στείλτε μας email.": "If you can't find the answer you need, call us or send us an email.", "Αν μια μηνιαία χρέωση δεν ολοκληρωθεί, θα σας ενημερώσουμε ώστε να ενημερώσετε την κάρτα σας. Αν η οφειλή παραμείνει ανεξόφλητη, μπορεί να διακοπεί προσωρινά η λειτουργία της ιστοσελίδας, αφού σας ειδοποιήσουμε.": "If a monthly charge fails, we will let you know so you can update your card. If the amount remains unpaid, the website may be temporarily suspended after we notify you.", "Απλή Ιστοσελίδα": "Simple Website", "Αποδέχεστε τους όρους": "Accept the terms", "Ασφάλεια πληρωμών": "Payment security", "Ασφαλής πληρωμή μέσω Stripe": "Secure payment via Stripe", "Βάση δεδομένων και σύστημα διαχείρισης": "Database and management system", "Βασικό Πακέτο": "Basic Package", "Βασικό και Advanced πακέτο: ελάχιστη διάρκεια συνεργασίας 6 μηνών.": "Basic and Advanced packages: minimum term of 6 months.", "Για κάθε χρέωση λαμβάνετε απόδειξη στο email σας.": "You receive a receipt by email for every charge.", "Για να αποτυπώσουμε ακριβώς το ύφος της επιχείρησής σας, θα θέλαμε να μας στείλετε, αν τα έχετε ήδη διαθέσιμα:": "To capture the exact style of your business, please send us the following, if you already have them:", "Για να κερδίσουμε χρόνο, μπορείτε να μας στείλετε ήδη στο": "To save time, you can already send to", "Για οποιαδήποτε ερώτηση σχετικά με τους όρους, την πληρωμή ή τη συνεργασία μας, επικοινωνήστε μαζί μας Δευτέρα έως Παρασκευή, 9:30 με 19:30.": "For any question about these terms, payment or our cooperation, contact us Monday to Friday, 9:30 to 19:30.", "Δεν είμαι σίγουρος ποιο πακέτο μου ταιριάζει.": "I'm not sure which package suits me.", "Δεν ζητάμε ποτέ τα στοιχεία της κάρτας σας στη δική μας ιστοσελίδα. Η πληρωμή γίνεται στη σελίδα της Stripe, μιας από τις μεγαλύτερες εταιρείες online πληρωμών στον κόσμο, με την υψηλότερη πιστοποίηση ασφαλείας.": "We never ask for your card details on our own website. Payment takes place on the page of Stripe, one of the largest online payment companies in the world, with the highest security certification.", "Διαβάζετε τους όρους συνεργασίας και πληρωμών, ώστε να ξέρετε από την αρχή τι ακριβώς περιλαμβάνεται.": "You read the terms of service and payment, so you know from the start exactly what is included.", "Διαλέγετε πακέτο": "Choose a package", "Δυναμική Ιστοσελίδα": "Dynamic Website", "Είναι ασφαλές να βάλω την κάρτα μου;": "Is it safe to enter my card?", "Είναι ο ελάχιστος χρόνος συνεργασίας: 6 μήνες για το Βασικό και το Advanced πακέτο και 1 χρόνος για το E-shop. Χρειάζεται για να καλυφθεί το κόστος ενοικίασης του server και των διαδικαστικών ρυθμίσεων. Μετά από αυτό το διάστημα η συνεργασία συνεχίζεται μήνα με μήνα.": "It is the minimum length of our cooperation: 6 months for the Basic and Advanced packages and 1 year for the E-shop. It covers the cost of renting the server and the setup procedures. After that, the cooperation continues month to month.", "Είστε έτοιμοι να ξεκινήσουμε;": "Ready to get started?", "Ειδική Κατασκευή (Custom Project)": "Custom Project", "Ελάχιστη δέσμευση": "Minimum commitment", "Ελάχιστη δέσμευση 1 έτους": "Minimum commitment of 1 year", "Επιβεβαίωση από την τράπεζα": "Confirmed by your bank", "Επικοινωνία:": "Contact:", "Επιλέξτε το πακέτο που σας ταιριάζει": "Choose the package that suits you", "Επιλογή πακέτου": "Choose package", "Επιστρέψτε στα πακέτα και διαλέξτε αυτό που σας ταιριάζει.": "Go back to the packages and choose the one that suits you.", "Επόμενα βήματα": "Next steps", "Ευχαριστούμε για την εμπιστοσύνη!": "Thank you for your trust!", "Ζητήστε πρόταση": "Request a proposal", "Η KOPA δεν βλέπει, δεν λαμβάνει και δεν αποθηκεύει τον αριθμό της κάρτας σας.": "KOPA never sees, receives or stores your card number.", "Η Stripe είναι πιστοποιημένη στο ανώτατο επίπεδο του διεθνούς προτύπου ασφαλείας για κάρτες.": "Stripe is certified at the highest level of the international security standard for cards.", "Η online πληρωμή για αυτό το πακέτο ενεργοποιείται σύντομα. Στείλτε μας αίτημα και θα επικοινωνήσουμε μαζί σας για να ολοκληρώσουμε την παραγγελία.": "Online payment for this package is coming soon. Send us a request and we will contact you to complete your order.", "Η ελάχιστη διάρκεια καλύπτει το κόστος ενοικίασης του server και των διαδικαστικών ρυθμίσεων. Αν η συνεργασία διακοπεί νωρίτερα, οι μηνιαίες χρεώσεις έως το τέλος της ελάχιστης διάρκειας παραμένουν οφειλόμενες.": "The minimum term covers the cost of renting the server and the setup procedures. If the cooperation ends earlier, the monthly charges up to the end of the minimum term remain payable.", "Η κάρτα μένει στη Stripe": "Your card stays with Stripe", "Η κάρτα σας δεν περνά από εμάς": "Your card never passes through us", "Η μηνιαία χρέωση γίνεται στη συνέχεια αυτόματα, κάθε μήνα την ίδια ημερομηνία, στην ίδια κάρτα.": "After that, the monthly charge is made automatically, on the same date each month, to the same card.", "Η παραγγελία σας ολοκληρώθηκε": "Your order is complete", "Η πληρωμή γίνεται online με κάρτα, Apple Pay ή Google Pay και ολοκληρώνεται σε λίγα λεπτά.": "You pay online by card, Apple Pay or Google Pay, and it takes just a few minutes.", "Η πληρωμή γίνεται online με κάρτα, Apple Pay ή Google Pay, μέσω της Stripe.": "Payment is made online by card, Apple Pay or Google Pay, through Stripe.", "Η πληρωμή επιβεβαιώνεται από την τράπεζά σας (3D Secure), π.χ. με κωδικό ή μέσα από την εφαρμογή της.": "Your bank confirms the payment (3D Secure), e.g. with a code or in its app.", "Η πληρωμή σας είναι απόλυτα ασφαλής": "Your payment is completely secure", "Η προπληρωμή καλύπτει την κατοχύρωση του domain, την ενοικίαση του server και τις αρχικές τεχνικές ρυθμίσεις. Επειδή τα έξοδα αυτά πραγματοποιούνται αμέσως, η προπληρωμή δεν επιστρέφεται αφού κατοχυρωθεί το domain.": "The upfront payment covers registering the domain, renting the server and the initial technical setup. Because these costs are incurred immediately, the upfront payment is non-refundable once the domain has been registered.", "Θα λάβετε σε λίγο την απόδειξη πληρωμής στο email σας. Θα επικοινωνήσουμε μαζί σας σύντομα για να ξεκινήσουμε την ιστοσελίδα σας.": "You will shortly receive the payment receipt by email. We will contact you soon to start on your website.", "Θα μεταφερθείτε στην ασφαλή σελίδα πληρωμής της Stripe. Τα στοιχεία της κάρτας σας δεν περνούν και δεν αποθηκεύονται στην KOPA.": "You will be taken to Stripe's secure payment page. Your card details never pass through or get stored by KOPA.", "Ιδανικό για επαγγελματική προβολή, παρουσίαση υπηρεσιών, στοιχεία επικοινωνίας και σύνδεση με Social Media.": "Ideal for a professional presence, showcasing your services, contact details and links to your social media.", "Κανένα πρόβλημα. Καλέστε μας ή στείλτε μας ένα μήνυμα με λίγα λόγια για την επιχείρησή σας και θα σας προτείνουμε το πακέτο που σας ταιριάζει, χωρίς καμία δέσμευση.": "No problem. Call us or send us a message with a few words about your business and we will suggest the right package, with no obligation.", "Κατάλληλο για επιχειρήσεις που χρειάζονται συχνές ανανεώσεις.": "Suited to businesses that need frequent updates.", "Κείμενα": "Texts", "Κρυπτογράφηση": "Encryption", "Λαμβάνετε απόδειξη στο email σας και επικοινωνούμε μαζί σας για να ξεκινήσουμε την ιστοσελίδα σας.": "You receive a receipt by email and we contact you to start on your website.", "Με την ολοκλήρωση της παραγγελίας χρεώνεται η προπληρωμή μαζί με τον πρώτο μήνα.": "When the order is completed, the upfront payment is charged together with the first month.", "Μετά την ελάχιστη διάρκεια η συνεργασία συνεχίζεται μήνα με μήνα. Μπορείτε να τη διακόψετε ενημερώνοντάς μας με email πριν από την επόμενη μηνιαία χρέωση.": "After the minimum term the cooperation continues month to month. You can end it by emailing us before the next monthly charge.", "Μεταφέρεστε στην ασφαλή σελίδα πληρωμής της Stripe, όπου συμπληρώνετε τα στοιχεία της κάρτας σας.": "You are taken to Stripe's secure payment page, where you enter your card details.", "Μηνιαία χρέωση": "Monthly charge", "Μια σύντομη περιγραφή του project": "A short description of the project", "Μιλήστε απευθείας μαζί μας, χωρίς καμία δέσμευση.": "Talk to us directly, with no obligation.", "Ναι. Τα στοιχεία της κάρτας συμπληρώνονται μόνο στη σελίδα πληρωμής της Stripe, με κρυπτογραφημένη σύνδεση και επιβεβαίωση από την τράπεζά σας. Η KOPA δεν βλέπει ποτέ τον αριθμό της κάρτας σας.": "Yes. Card details are entered only on Stripe's payment page, over an encrypted connection and confirmed by your bank. KOPA never sees your card number.", "Ξεκάθαρες τιμές, χωρίς κρυφές χρεώσεις. Σε κάθε πακέτο αναλαμβάνουμε εμείς τον σχεδιασμό, το domain, τη φιλοξενία, το ανέβασμα online και τη διαχείριση. Διαλέξτε πακέτο και πληρώστε online με ασφάλεια, σε λίγα λεπτά.": "Clear prices, no hidden charges. In every package we take care of the design, the domain, hosting, going live and management. Choose a package and pay securely online in a few minutes.", "Ξεκινάμε": "We get started", "Οι αλλαγές που περιλαμβάνονται σε κάθε πακέτο ισχύουν μετά το ανέβασμα της ιστοσελίδας online. Αλλαγές πέρα από όσες περιλαμβάνει το πακέτο σας ή μεγαλύτερες νέες λειτουργίες κοστολογούνται ξεχωριστά, αφού συμφωνήσουμε μαζί.": "The changes included in each package apply once the website is live. Changes beyond those in your package, or larger new features, are priced separately once we agree on them together.", "Οι υπηρεσίες παρέχονται από την KOPA Web Design, με έδρα στη Ζωγράφου 157 73.": "Services are provided by KOPA Web Design, based in Zografou 157 73, Greece.", "Οι όροι που ισχύουν όταν επιλέγετε και πληρώνετε online ένα από τα πακέτα της KOPA.": "The terms that apply when you choose and pay online for one of KOPA's packages.", "Ολοκλήρωση": "Completed", "Οποιαδήποτε προτίμηση έχετε στα χρώματα, το στυλ ή κάποιο παράδειγμα ιστοσελίδας που σας αρέσει.": "Any preference you have for colours, style, or an example website you like.", "Πακέτα": "Packages", "Πακέτα & Τιμές": "Packages & Prices", "Πακέτα & τιμές": "Packages & prices", "Πακέτο E-shop / Online Παραγγελίες": "E-shop / Online Orders Package", "Πακέτο E-shop / Online Παραγγελίες: ελάχιστη διάρκεια συνεργασίας 1 έτους.": "E-shop / Online Orders package: minimum term of 1 year.", "Παρουσίαση υπηρεσιών και στοιχεία επικοινωνίας": "Services showcase and contact details", "Πατάτε «Επιλογή πακέτου» και βλέπετε μια καθαρή σύνοψη με το ποσό που πληρώνετε σήμερα και τη μηνιαία χρέωση.": "Click “Choose package” and see a clear summary of what you pay today and the monthly charge.", "Πιστοποίηση PCI DSS": "PCI DSS certified", "Πλήρες e-shop": "Full e-shop", "Πλήρης δυναμική ιστοσελίδα με δυνατότητα online παραγγελίας ή κρατήσεων, βάση δεδομένων και σύστημα διαχείρισης.": "A fully dynamic website with online ordering or bookings, a database and a management system.", "Πληρώνετε με ασφάλεια": "Pay securely", "Προπληρωμή": "Upfront payment", "Πρώτος μήνας": "First month", "Πότε γίνεται η χρέωση;": "When am I charged?", "Πώς αλλάζω κάρτα ή βλέπω τις αποδείξεις μου;": "How do I change my card or see my receipts?", "Πώς πληρώνετε": "How you pay", "Σήμερα πληρώνετε": "You pay today", "Σήμερα πληρώνετε την προπληρωμή μαζί με τον πρώτο μήνα. Στη συνέχεια, η μηνιαία χρέωση γίνεται αυτόματα κάθε μήνα, την ίδια ημερομηνία, στην κάρτα που χρησιμοποιήσατε.": "Today you pay the upfront payment together with the first month. After that, the monthly charge is made automatically every month, on the same date, to the card you used.", "Σε περίπτωση που έχετε διαφορετικές απαιτήσεις ή χρειάζεστε μια πιο εξειδικευμένη εφαρμογή που δεν καλύπτεται από τα παραπάνω πακέτα, μπορούμε να σχεδιάσουμε μια λύση αποκλειστικά στα μέτρα σας.": "If you have different requirements or need a more specialised application that the packages above don't cover, we can design a solution made entirely to measure.", "Σε όποια μορφή το έχετε. Αν δεν υπάρχει ακόμα, το συζητάμε μαζί.": "In whatever format you have it. If you don't have one yet, we'll discuss it together.", "Στείλτε μας email ή καλέστε μας και θα σας στείλουμε σύνδεσμο για να αλλάξετε κάρτα ή να δείτε το ιστορικό των πληρωμών σας.": "Email or call us and we'll send you a link to change your card or see your payment history.", "Στείλτε μας υλικό με email": "Send us material by email", "Στη συνέχεια, κάθε μήνα": "Then, every month", "Συνέχεια με αίτημα": "Continue with a request", "Συνέχεια στην ασφαλή πληρωμή": "Continue to secure payment", "Συχνές αλλαγές": "Frequent changes", "Συχνές ανανεώσεις σε τιμές, φωτογραφίες και κείμενα": "Frequent updates to prices, photos and texts", "Συχνές ερωτήσεις": "FAQ", "Σύγκριση": "Comparison", "Σύνδεση με Social Media": "Links to social media", "Σύνοψη παραγγελίας": "Order summary", "Τέσσερα απλά βήματα": "Four simple steps", "Τα πακέτα μας": "Our packages", "Τα πακέτα με μια ματιά": "The packages at a glance", "Τα πακέτα, οι τιμές, οι αλλαγές που περιλαμβάνονται και η ελάχιστη διάρκεια κάθε πακέτου περιγράφονται στη σελίδα": "The packages, prices, included changes and minimum term of each package are described on the page", "Τα στοιχεία της κάρτας σας τα επεξεργάζεται αποκλειστικά η Stripe, πιστοποιημένη κατά PCI DSS. Η KOPA δεν βλέπει και δεν αποθηκεύει τον αριθμό της κάρτας σας. Κρατάμε μόνο τα στοιχεία που χρειάζονται για τη συνεργασία (όνομα, email, τηλέφωνο, στοιχεία επιχείρησης και ιστορικό πληρωμών), σύμφωνα με τον Γενικό Κανονισμό Προστασίας Δεδομένων (GDPR). Για πρόσβαση, διόρθωση ή διαγραφή των στοιχείων σας, γράψτε μας στο": "Your card details are processed exclusively by Stripe, which is PCI DSS certified. KOPA does not see or store your card number. We keep only the details needed for our cooperation (name, email, phone, business details and payment history), in line with the General Data Protection Regulation (GDPR). To access, correct or delete your data, write to us at", "Την κατοχύρωση του domain (π.χ. η-επιχείρησή-σας.gr), την ενοικίαση του server όπου φιλοξενείται η ιστοσελίδα σας και τις αρχικές τεχνικές ρυθμίσεις.": "Registering the domain (e.g. your-business.gr), renting the server that hosts your website, and the initial technical setup.", "Τι θα χρειαστούμε από εσάς": "What we'll need from you", "Τι καλύπτει η προπληρωμή;": "What does the upfront payment cover?", "Τι σημαίνει ελάχιστη δέσμευση;": "What does minimum commitment mean?", "Τι χρειαζόμαστε": "What we need", "Τις λειτουργίες που θέλετε": "The features you want", "Το ενδεικτικό σας budget": "Your indicative budget", "Το λογότυπό σας": "Your logo", "Το στυλ σας": "Your style", "Τυχόν κείμενα που θέλετε να εμφανίζονται στην ιστοσελίδα σας.": "Any texts you would like to appear on your website.", "Τύπος": "Type", "Φωτογραφίες του χώρου, των προϊόντων ή των υπηρεσιών σας.": "Photos of your premises, products or services.", "Χαρακτηριστικό": "Feature", "Χωρίς κρυφές χρεώσεις": "No hidden charges", "μετά το ανέβασμα της ιστοσελίδας online": "after the website goes live", "προπληρωμή": "upfront payment", "προπληρωμή για domain και ενοικίαση server": "upfront for domain and server rental", "όσα από τα παρακάτω έχετε διαθέσιμα.": "whatever you have of the following.", "✓ Ναι": "✓ Yes", "Για να συνεχίσετε, αποδεχτείτε τους Όρους Συνεργασίας & Πληρωμών.": "To continue, please accept the Terms of Service & Payment.", "Μεταφορά στη σελίδα πληρωμής…": "Redirecting to the payment page…", "Από τη σελίδα διαχείρισης της συνδρομής σας μπορείτε να αλλάξετε κάρτα και να δείτε όλες τις αποδείξεις σας. Θα σας ζητηθεί το email που χρησιμοποιήσατε στην πληρωμή.": "From your subscription management page you can change your card and see all your receipts. You'll be asked for the email you used when paying.", "Διαχείριση συνδρομής": "Manage subscription", "Κλείσιμο": "Close", "Φωτογραφίες": "Photos"});
+I18N_PAT.push([/^(\d+) μήνες$/,"$1 months"],[/^Ελάχιστη δέσμευση (\d+) μηνών$/,"Minimum commitment of $1 months"],[/^(\d+) χρόνια$/,"$1 years"]);
 var LANG="el",I18N_ORIG=new WeakMap(),I18N_ATTRS=["aria-label","alt","title","placeholder"];
 var TITLES={el:document.title,en:"KOPA Web Design | Website & E-shop Design in Athens and across Greece"};
 function trStr(s){
