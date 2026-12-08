@@ -1491,8 +1491,8 @@ route();
    payLink = ο σύνδεσμος πληρωμής (Payment Link) από τη Stripe, π.χ. https://buy.stripe.com/xxxx
    Όσο ένα payLink είναι κενό, το κουμπί στέλνει τον πελάτη στη φόρμα «Ζητήστε Προσφορά».
    Ο αριθμός της κάρτας ΔΕΝ συμπληρώνεται ποτέ εδώ, μόνο στη σελίδα της Stripe.
-   ΠΡΟΣΟΧΗ: οι σύνδεσμοι buy.stripe.com/test_... είναι ΔΟΚΙΜΑΣΤΙΚΟΙ (sandbox).
-   Πριν ανέβει η σελίδα live, αντικαταστήστε τους με τους live συνδέσμους.
+   Οι σύνδεσμοι παρακάτω είναι οι ΠΡΑΓΜΑΤΙΚΟΙ (live) της Stripe: χρεώνουν πραγματικές κάρτες.
+   Δοκιμαστικοί (sandbox): basic test_fZu9AT0nR9bR8P9a1X0oM00, advanced test_28EaEX2vZ3Rx1mHca50oM01, eshop test_dRmcN58Un2Ntd5pgql0oM02
    ========================================================= */
 var PAY = {
   /* Μόνο σύνδεσμοι πληρωμής από αυτά τα domain επιτρέπονται (προστασία από αλλοίωση συνδέσμων) */
@@ -1517,21 +1517,21 @@ var PACKAGES = [
     desc:"Ιδανικό για επαγγελματική προβολή, παρουσίαση υπηρεσιών, στοιχεία επικοινωνίας και σύνδεση με Social Media.",
     incl:["Παρουσίαση υπηρεσιών και στοιχεία επικοινωνίας","Σύνδεση με Social Media","Domain, hosting και ανέβασμα online"],
     svc:"Κατασκευή Ιστοσελίδας",
-    payLink:"https://buy.stripe.com/test_fZu9AT0nR9bR8P9a1X0oM00" },
+    payLink:"https://buy.stripe.com/6oU4gAf7t6343XGbzT7AI01" },
   { id:"advanced", no:"02", name:"Advanced Πακέτο", kind:"Απλή Ιστοσελίδα", tag:"Συχνές αλλαγές",
     setup:50, setupFor:"για domain και ενοικίαση server", monthly:35, months:6,
     changes:"Έως 2 αλλαγές τον μήνα",
     desc:"Κατάλληλο για επιχειρήσεις που χρειάζονται συχνές ανανεώσεις.",
     incl:["Ό,τι περιλαμβάνει το Βασικό Πακέτο","Συχνές ανανεώσεις σε τιμές, φωτογραφίες και κείμενα","Domain, hosting και ανέβασμα online"],
     svc:"Κατασκευή Ιστοσελίδας",
-    payLink:"https://buy.stripe.com/test_28EaEX2vZ3Rx1mHca50oM01" },
+    payLink:"https://buy.stripe.com/7sYdRae3pgHIam46fz7AI02" },
   { id:"eshop", no:"03", name:"Πακέτο E-shop / Online Παραγγελίες", kind:"Δυναμική Ιστοσελίδα", tag:"Πλήρες e-shop", dark:true, dynamic:true,
     setup:200, setupFor:"", monthly:50, months:12,
     changes:"Έως 2 αλλαγές τον μήνα",
     desc:"Πλήρης δυναμική ιστοσελίδα με δυνατότητα online παραγγελίας ή κρατήσεων, βάση δεδομένων και σύστημα διαχείρισης.",
     incl:["Online παραγγελίες ή κρατήσεις","Βάση δεδομένων και σύστημα διαχείρισης","Domain, hosting και ανέβασμα online"],
     svc:"Κατασκευή E-shop",
-    payLink:"https://buy.stripe.com/test_dRmcN58Un2Ntd5pgql0oM02" }
+    payLink:"https://buy.stripe.com/8x200k3oLezAdygcDX7AI00" }
 ];
 
 var PREP = [
