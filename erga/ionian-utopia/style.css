@@ -780,3 +780,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .form-control:focus, .form-select:focus { outline: none; border-color: var(--iu-navy); box-shadow: 0 0 0 1px var(--iu-navy); }
 .iu-auth .iu-btn--block { width: 100%; }
 #top { display: contents; }
+
+.iu-footer__bottom .kopa-credit { max-width: none; margin-left: auto; color: var(--iu-muted); }
+.iu-footer__bottom .kopa-credit a { color: inherit; font-weight: 600; text-decoration: underline; }
+@media (max-width: 760px) { .iu-footer__bottom .kopa-credit { margin-left: 0; } }
+.iu-footer__bottom { padding-bottom: 76px; }

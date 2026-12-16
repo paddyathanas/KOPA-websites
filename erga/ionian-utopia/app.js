@@ -112,7 +112,7 @@ function footer() {
     <section class="iu-footer__news">${th.images.news ? `<img src="${img(th.images.news)}" alt="" loading="lazy">` : ''}<p class="iu-label">${esc(t('newsletter_label'))}</p><h2>${esc(t('newsletter'))}</h2><p>${esc(t('newsletter_t'))}</p>
     <form class="iu-newsletter__form" id="nl-form" novalidate><input type="email" name="email" placeholder="${esc(t('newsletter_ph'))}" aria-label="${esc(t('newsletter_ph'))}" required><label class="iu-newsletter__gdpr"><input type="checkbox" name="agree"><span>${t('newsletter_gdpr').replace('%s', '#page-' + D.pages[D.pages.length - 1].key)}</span></label><button type="submit" class="iu-btn">${esc(t('newsletter_btn'))}</button><p class="iu-newsletter__msg" role="status"></p></form></section>
   </footer>
-  <div class="iu-footer__bottom"><p>© ${new Date().getFullYear()} Ionian Utopia Boutique. ${esc(t('rights'))}</p><p class="iu-footer__legal">${esc(th.legal[L])}</p></div>`;
+  <div class="iu-footer__bottom"><p>© ${new Date().getFullYear()} Ionian Utopia Boutique. ${esc(t('rights'))}</p><p class="iu-footer__legal">${esc(th.legal[L])}</p><p class="kopa-credit">${L === 'en' ? 'Website design &amp; development by' : 'Σχεδιασμός &amp; κατασκευή ιστοσελίδας από την'} <a href="https://kopa-websites.com/" target="_blank" rel="noopener">KOPA Web Design</a></p></div>`;
 }
 
 /* ---------------- building blocks ---------------- */
