@@ -39,6 +39,78 @@
     d.addEventListener('mouseenter', () => set(true)); d.addEventListener('mouseleave', () => set(false));
   });
 
+  /* ---- text set flush on both sides without holes: like a typesetter, the lines of a paragraph are chosen together,
+     and what is missing from a line is shared among all its letters and spaces. Words are never divided.
+     Without this script the text is simply left-aligned ---- */
+  const flush = (() => {
+    const SEL = 'p,.text li,.text dd,.facts dd', WS = .06, LS = .0125, WK = .03, LK = .007, TOP = 7.6, SCALES = [1, .99, 1.01, .98, 1.02, .97, 1.03, .96, 1.04];
+    const undo = el => { if (el._raw) { el.replaceChildren(...el._raw.map(n => n.cloneNode(true))); el.classList.remove('set'); el._raw = null; } };
+    function read(el) {
+      if (el.querySelector('p,ul,ol,dl,img,svg,button,.btn')) return null;
+      const cs = getComputedStyle(el), W = el.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); if (W < 120) return null;
+      const f = parseFloat(cs.fontSize), words = [], tw = document.createTreeWalker(el, 5), rg = document.createRange(); let n, open = false, hard = false, tie = false;
+      while ((n = tw.nextNode())) {
+        if (n.nodeType === 1) { if (n.tagName === 'BR') { hard = true; open = false; } continue; }
+        const keep = !!n.parentElement.closest('.nb,a[href^="mailto"]'), re = /[ \t\r\n]+|\u00a0+|[^ \t\r\n\u00a0]+/g; let m;
+        while ((m = re.exec(n.data))) {
+          if (/^\s/.test(m[0])) { if (words.length) { open = false; tie = m[0][0] === '\u00a0' || keep; } continue; }
+          rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length); const b = rg.getBoundingClientRect(), p = { n, i: m.index };
+          if (open) { const w = words[words.length - 1]; w.w += b.width; w.c += m[0].length; w.r = b.right; w.p.push(p); }
+          else words.push({ w: b.width, c: m[0].length, l: b.left, r: b.right, t: b.top, p: [p], hard, tie: tie && !hard });
+          open = true; hard = tie = false;
+        }
+      }
+      if (words.length < 3) return null;
+      const g = []; for (let i = 1; i < words.length; i++) if (words[i].l > words[i - 1].r && Math.abs(words[i].t - words[i - 1].t) < 3) g.push(words[i].l - words[i - 1].r);
+      g.sort((a, b) => a - b); return { el, W, f, ls: (parseFloat(cs.letterSpacing) || 0) / f, words, sp: g.length ? g[g.length >> 1] : f * .25 };
+    }
+    /* how far a line must be opened (+) or closed (-) to reach both edges */
+    const need = (d, k, w, c, g) => { const E = d.W - k * (w + g * d.sp), a = E > 0 ? WS : WK, b = E > 0 ? LS : LK; return E / (d.f * k * (a * g + b * (c + g - 1))); };
+    function part(d, from, to, k) {
+      const N = to - from, best = Array(N + 1).fill(Infinity), prev = Array(N + 1).fill(0), S = Array(N + 1).fill(0); best[0] = 0;
+      for (let j = 1; j <= N; j++) {
+        let w = 0, c = 0; const end = j === N;
+        for (let i = j - 1; i >= 0; i--) {
+          const x = d.words[from + i]; w += x.w; c += x.c; const g = j - i - 1; if (k * (w + g * d.sp * .8) > d.W * 1.06 && i < j - 1) break;
+          if (x.tie || best[i] === Infinity) continue;
+          let s = need(d, k, w, c, g), cost; if (s < -3 && i < j - 1) continue;
+          if (end && s >= 0) { cost = k * (w + g * d.sp) < d.W * .25 && i ? 3 : 0; s = 0; }
+          else cost = s > 0 ? (s / 1.5) ** 3 : Math.abs(s) ** 3 * .6;
+          if (best[i] + cost < best[j]) { best[j] = best[i] + cost; prev[j] = i; S[j] = s; }
+        }
+      }
+      const out = []; for (let j = N; j > 0; j = prev[j]) out.unshift({ a: from + prev[j], b: from + j, s: S[j] }); return { cost: best[N], out };
+    }
+    /* one letter size for all the paragraphs of a section, at most 4% off the normal one */
+    function plan(group) {
+      let win = null;
+      for (const k of SCALES) {
+        let cost = Math.abs(k - 1) * 30; const res = group.map(d => {
+          const cuts = [0], lines = []; d.words.forEach((w, i) => { if (w.hard && i) cuts.push(i); }); cuts.push(d.words.length); let c = 0;
+          for (let q = 1; q < cuts.length; q++) { const x = part(d, cuts[q - 1], cuts[q], k); c += x.cost; lines.push(...x.out); } if (c < Infinity) cost += c; return c < Infinity ? { ...d, lines, k } : null;
+        });
+        if (!win || cost < win.cost) win = { cost, res };
+      }
+      return win.res.filter(Boolean);
+    }
+    function write(d) {
+      const { el, k } = d, by = new Map();
+      d.lines.forEach((L, li) => { for (let i = L.a; i < L.b; i++) d.words[i].p.forEach((p, q) => { const first = i === L.a && !q; if (!by.has(p.n)) by.set(p.n, []); const l = by.get(p.n); if (!l.length || l[l.length - 1].li !== li) l.push({ li, i: p.i, br: first && li > 0 && !d.words[i].hard }); }); });
+      el._raw = [...el.childNodes].map(n => n.cloneNode(true)); el.classList.add('set');
+      by.forEach((l, n) => { const out = document.createDocumentFragment(), t = n.data; if (l[0].i && (l[0].br)) out.append(t.slice(0, l[0].i)); else l[0].i = 0;
+        l.forEach((x, q) => { let s = d.lines[x.li].s; if (s > TOP) s = 0; const a = s > 0 ? WS : WK, b = s > 0 ? LS : LK, sp = document.createElement('span'); if (x.br) out.append(document.createElement('br'));
+          sp.style.cssText = `word-spacing:${(a * s).toFixed(4)}em;letter-spacing:${(d.ls + b * s).toFixed(4)}em${k === 1 ? '' : `;font-size:${k}em`}`; sp.textContent = t.slice(x.i, q + 1 < l.length ? l[q + 1].i : undefined); out.append(sp); }); n.replaceWith(out); });
+    }
+    return box => { if (!box) return; const els = $$(SEL, box); els.forEach(undo); const g = new Map(); els.forEach(el => { const d = read(el); if (!d) return; const key = el.closest('section,article') || box; g.has(key) ? g.get(key).push(d) : g.set(key, [d]); }); [...g.values()].flatMap(plan).forEach(write); };
+  })();
+  /* set again when the width or the reader's text size changes */
+  const probe = document.createElement('i'); probe.style.cssText = 'position:absolute;visibility:hidden;width:20em;height:0;left:0;top:0'; document.body.append(probe);
+  let was = ''; const size = () => root.clientWidth + '/' + probe.offsetWidth, reset = () => { if (!page || size() === was) return; was = size(); flush(page); measure(); };
+  addEventListener('resize', reset); new ResizeObserver(reset).observe(probe);
+  document.fonts && document.fonts.ready.then(() => { was = ''; reset(); });
+  document.addEventListener('toggle', e => { if (e.target.open) flush(e.target); }, true);
+  addEventListener('beforeprint', () => $$('.set').forEach(el => { el.classList.remove('set'); if (el._raw) { el.replaceChildren(...el._raw); el._raw = null; } })); addEventListener('afterprint', () => { was = ''; reset(); });
+
   /* ---- question tabs ---- */
   $$('.faq').forEach(f => {
     const tabs = $$('[role=tab]', f), pick = t => tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
@@ -112,7 +184,7 @@
 
   function mount(el) {
     live.forEach(l => l.kill && l.kill()); live = []; page = el; const st = $('.story', el), fg = $('.fig', el);
-    if (st) live.push(story(st)); if (fg) live.push(figure(fg)); measure();
+    flush(el); was = size(); if (st) live.push(story(st)); if (fg) live.push(figure(fg)); measure();
   }
 
   /* ---- splash: 1.9 seconds, ends with the logo landing on its place in the page ---- */

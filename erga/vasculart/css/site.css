@@ -16,8 +16,9 @@ body{margin:0;font:400 var(--body)/1.6 Geologica,"Segoe UI",Roboto,Arial,sans-se
 img{display:block;max-width:100%}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 ul{list-style:none}
-/* full justification; a word always stays whole on one line */
-p,.text li,.text dd,.facts dd{text-align:justify;text-justify:inter-word;text-align-last:left}
+/* a word always stays whole on one line; site.js then brings both edges flush without opening holes */
+p,.text li,.text dd,.facts dd{text-align:left;text-wrap:pretty}
+.set.set.set{text-wrap:nowrap;white-space:nowrap}
 .nb,a[href^="mailto"]{white-space:nowrap}
 a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
@@ -93,6 +94,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .mint .nav>a:hover,.mint .nav .drop>button:hover{background:#eff8ea;color:var(--navy);box-shadow:inset 0 0 0 1.5px #6fab5e}
   .mint .nav>[aria-current=page],.mint .nav .drop.here>button{background:#b9dbab;color:var(--navy);box-shadow:inset 0 0 0 1.5px #6fab5e}
 }
+
+@media(min-width:80.01rem){.head .row{gap:.7rem}.nav{gap:.22rem;flex:none}.nav>a,.nav .drop>button{padding-inline:.64rem}.nav .chev{margin-left:.4rem}.tel{padding-inline:.85rem;gap:.45rem}}
+@media(min-width:85rem){.nav>a,.nav .drop>button{padding-inline:.74rem}}
 
 /* story: one screen that stays still while the scroll goes through logo, vein and five vessels */
 .pin{position:relative}
@@ -203,6 +207,7 @@ canvas.drag{cursor:grabbing!important}
 /* contact and footer */
 .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap);margin-bottom:-3rem}
 .ways li{display:grid;grid-row:span 3;grid-template-rows:subgrid;justify-items:start;border-top:1px solid rgba(255,255,255,.28);padding-block:1.25rem 3rem}
+.ways li:nth-child(4){grid-column:span 2}
 .ways .mid{margin-top:.35rem;font-variant-numeric:tabular-nums}
 .ways .btn{margin-top:1.4rem;width:min(16.5rem,100%);padding-inline:1rem;justify-content:center;align-self:start}
 #rantevou .sec-head p,#en-rantevou .sec-head p,[id*=rantevou-] .sec-head p{max-width:none}
@@ -252,7 +257,7 @@ canvas.drag{cursor:grabbing!important}
   .fig{height:auto;display:flex;flex-direction:column}.fig .stage{flex:none;height:min(28rem,60vh)}
   .fig .wrap{height:auto;padding-block:var(--gap) var(--sec)}
   .foot-g{grid-template-columns:1fr 1fr}
-  .ways{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ways{grid-template-columns:repeat(2,minmax(0,1fr))}.ways li:nth-child(4){order:1}
 }
 @media(max-width:44rem){.quick .x{display:none}}
 @media(max-width:36rem){
@@ -262,7 +267,7 @@ canvas.drag{cursor:grabbing!important}
   .quick a{font-size:.9375rem;min-height:2.75rem;letter-spacing:-.01em}
   .cards{grid-template-columns:minmax(0,1fr)}
   .facts>div{grid-template-columns:minmax(0,1fr);gap:.1rem}
-  .ways{grid-template-columns:minmax(0,1fr);margin-bottom:-2rem}.ways li{padding-bottom:2rem}.ways .btn{width:100%}
+  .ways{grid-template-columns:minmax(0,1fr);margin-bottom:-2rem}.ways li:nth-child(4){grid-column:auto;order:0}.ways li{padding-bottom:2rem}.ways .btn{width:100%}
   .ans{padding-right:0}
   .hero .btns{width:100%}.hero .btn{flex:1 1 auto;padding-inline:1.2rem}
   .tel{width:2.9rem;padding:0;justify-content:center}.tel span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
