@@ -7,7 +7,7 @@ const X = {
 const EU = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE'];
 const EUROPE = ['AL','AD','BA','CH','GB','IS','LI','MC','ME','MK','NO','RS','SM','UA','MD'];
 const COUNTRIES = [['GR','Ελλάδα','Greece'],['CY','Κύπρος','Cyprus'],['DE','Γερμανία','Germany'],['IT','Ιταλία','Italy'],['FR','Γαλλία','France'],['NL','Ολλανδία','Netherlands'],['BE','Βέλγιο','Belgium'],['AT','Αυστρία','Austria'],['ES','Ισπανία','Spain'],['BG','Βουλγαρία','Bulgaria'],['SE','Σουηδία','Sweden'],['GB','Ηνωμένο Βασίλειο','United Kingdom'],['CH','Ελβετία','Switzerland'],['NO','Νορβηγία','Norway'],['US','ΗΠΑ','United States'],['CA','Καναδάς','Canada'],['AU','Αυστραλία','Australia'],['AE','ΗΑΕ','United Arab Emirates']];
-const RATES = { GR: [[0.5,3.9],[2,5.9],[5,8.9],[30,14.9]], CY: [[0.5,9.9],[2,14.9],[5,24.9],[30,39.9]], EU: [[0.5,12.9],[2,19.9],[5,29.9],[30,49.9]], WORLD: [[0.5,19.9],[2,29.9],[5,49.9],[30,79.9]] };
+const RATES = { GR: [[20,2.9]], CY: [[4,8.9]], EU: [[0.5,12.9],[2,19.9],[5,29.9],[30,49.9]], WORLD: [[0.5,19.9],[2,29.9],[5,49.9],[30,79.9]] };
 const FREE_GR = 40, PER_PAGE = 24;
 
 let D, L = 'el', byKey = {}, byId = {}, top = [], kids = {};
@@ -204,7 +204,7 @@ function infoPage(key) {
 }
 
 function contact() {
-  return `<div class="iu-page iu-container">${crumbs([['#contact', t('contact')]])}<h1 class="iu-page__title">${esc(t('contact'))}</h1><div class="iu-contact"><aside class="iu-contact__info"><h2>Ionian Utopia Boutique</h2><p>${ic('mail', 'iu-i--sm')} ${esc(D.theme.email)}</p><p>${esc(t('contact_t'))}</p><p class="iu-note">${esc(D.theme.legal[L])}</p></aside>
+  return `<div class="iu-page iu-container">${crumbs([['#contact', t('contact')]])}<h1 class="iu-page__title">${esc(t('contact'))}</h1><div class="iu-contact"><aside class="iu-contact__info"><h2>Ionian Utopia Boutique</h2><p>${ic('mail', 'iu-i--sm')} ${esc(D.theme.email)}</p><p>${ic('phone', 'iu-i--sm')} 697 423 1086</p><p>${esc(t('contact_t'))}</p><p class="iu-note">${esc(D.theme.legal[L])}</p></aside>
   <form class="iu-form" id="contact-form"><h2>${L === 'el' ? 'Φόρμα επικοινωνίας' : 'Contact form'}</h2><div class="iu-form-row"><label for="cn">${L === 'el' ? 'Ονοματεπώνυμο' : 'Your name'}</label><input id="cn" type="text"></div><div class="iu-form-row"><label for="ce">E-mail</label><input id="ce" type="email"></div><div class="iu-form-row"><label for="cm">${L === 'el' ? 'Μήνυμα' : 'Message'}</label><textarea id="cm" rows="5"></textarea></div><button type="submit" class="iu-btn iu-btn--dark">${L === 'el' ? 'Αποστολή' : 'Send'}</button><p class="iu-note" id="contact-msg"></p></form></div></div>`;
 }
 
@@ -245,7 +245,7 @@ function totals() {
   const c = S.country, zone = c === 'GR' ? 'GR' : c === 'CY' ? 'CY' : (EU.includes(c) || EUROPE.includes(c)) ? 'EU' : 'WORLD';
   const vatIn = EU.includes(c);
   const goods = vatIn ? gross : gross / 1.24;
-  let ship = (RATES[zone].find(r => weight <= r[0]) || RATES[zone][3])[1];
+  let ship = (RATES[zone].find(r => weight <= r[0]) || RATES[zone][RATES[zone].length - 1])[1];
   if (zone === 'GR' && gross >= FREE_GR) ship = 0;
   return { items, gross, goods, ship, weight, vatIn, vat: vatIn ? gross - gross / 1.24 : 0, total: goods + ship, zone };
 }
@@ -271,10 +271,10 @@ function cartPage(checkout) {
   if (!T.items.length) return `<div class="iu-page iu-container">${crumbs([['#cart', t('cart_title')]])}<div class="iu-empty">${ic('cart')}<p>${esc(t('empty_cart'))}</p><a href="#home" class="iu-btn iu-btn--dark">${esc(t('continue'))}</a></div></div>`;
   return `<div class="iu-page iu-container">${crumbs([['#cart', t('cart_title')]].concat(checkout ? [['#checkout', t('checkout')]] : []))}<h1 class="iu-page__title">${esc(checkout ? t('checkout') : t('cart_title'))}</h1>
   <div class="iu-cartpage"><div><ul style="list-style:none;padding:0;margin:0">${cartRows(T.items, false)}</ul>
-  ${checkout ? `<div style="margin-top:30px"><h2 style="font-size:26px">${esc(t('payment'))}</h2><ul class="iu-pay">${T.zone === 'GR' ? `<li>${ic('box')} ${esc(t('cod'))}</li>` : ''}<li>${ic('card')} ${esc(t('bank'))}</li></ul><p class="iu-note">${esc(t('preview_order'))}</p></div>` : ''}</div>
+  ${checkout ? `<div style="margin-top:30px"><h2 style="font-size:26px">${esc(t('payment'))}</h2><ul class="iu-pay"><li>${ic('card')} ${esc(t('bank'))}</li></ul><p class="iu-note">${esc(t('preview_order'))}</p></div>` : ''}</div>
   <aside class="iu-summary"><h2>${esc(t('subtotal'))}</h2><div class="iu-form-row"><label for="country">${esc(t('country'))}</label><select id="country">${COUNTRIES.map(c => `<option value="${c[0]}"${c[0] === S.country ? ' selected' : ''}>${esc(L === 'el' ? c[1] : c[2])}</option>`).join('')}</select></div>
   <div class="iu-sumline"><span>${esc(t('items_total'))}</span><span>${money(T.goods)}</span></div>
-  <div class="iu-sumline"><span>${esc(t('shipping'))} · ${T.weight.toFixed(2).replace('.', ',')} kg</span><span>${T.ship ? money(T.ship) : esc(t('free_ship'))}</span></div>
+  <div class="iu-sumline"><span>${esc(t('shipping'))} · ${T.zone === 'GR' || T.zone === 'CY' ? 'BOX NOW' : L === 'el' ? 'ΕΛΤΑ' : 'ELTA'}</span><span>${T.ship ? money(T.ship) : esc(t('free_ship'))}</span></div>
   <div class="iu-sumline"><span>${esc(T.vatIn ? t('vat') : t('vat_no'))}</span><span>${T.vatIn ? money(T.vat) : '—'}</span></div>
   <div class="iu-sumline is-total"><span>${esc(t('total'))}</span><span>${money(T.total)}</span></div>
   ${checkout ? `<button type="button" class="iu-btn iu-btn--dark iu-btn--block" style="margin-top:16px" data-place>${esc(t('place'))}</button>` : `<a href="#checkout" class="iu-btn iu-btn--dark iu-btn--block" style="margin-top:16px">${esc(t('checkout'))}</a>`}</aside></div></div>`;
